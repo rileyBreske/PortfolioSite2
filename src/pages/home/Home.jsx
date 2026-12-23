@@ -7,13 +7,17 @@ import WorkList from "../../components/work/WorkList";
 import Archive from "../../components/work/Archive";
 import About from "./About";
 import LocalTime from "../../components/layout/LocalTime";
+import StackTicker from "../../components/work/StackTicker";
 import styles from "./Home.module.css";
 
 function Home() {
   return (
     <>
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title">
-        <p className={`meta ${styles.kicker}`}>Full-stack developer</p>
+        <p className={`meta ${styles.kicker}`}>
+          <span className="pulse" aria-hidden="true" />
+          Full-stack developer
+        </p>
         <h1 id="hero-title" className={styles.headline}>
           <span className={styles.line}>
             <span>Riley</span>
@@ -62,6 +66,10 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <div className={styles.ticker}>
+        <StackTicker />
+      </div>
 
       <section id="work" className={`wrap ${styles.section} ${styles.work}`} aria-labelledby="work-title">
         <div className="section-head">

@@ -68,7 +68,7 @@ button {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--tint, var(--accent));
   color: var(--on-accent);
 }
 
@@ -144,6 +144,16 @@ p {
   gap: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--rule);
+}
+
+.section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.7em;
+  background: var(--accent);
+  vertical-align: 0.05em;
 }
 
 .section-head h2 {
@@ -345,13 +355,15 @@ main:focus {
    start below the viewport, then shows them as they arrive. */
 .reveal[data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(32px) scale(0.985);
+  filter: blur(6px);
 }
 
 .reveal[data-reveal="shown"] {
   opacity: 1;
   transform: none;
-  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+  filter: none;
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease), filter 900ms var(--ease);
 }
 
 @media (prefers-reduced-motion: no-preference) {

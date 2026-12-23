@@ -50,4 +50,18 @@
   margin-right: 0.6em;
   background: var(--tint, var(--accent));
   vertical-align: 0.3em;
+  transition: width var(--dur) var(--ease);
+}
+
+.label {
+  color: var(--text-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.section[data-active] .label {
+  color: var(--tint, var(--accent));
+}
+
+.section[data-active] .label::before {
+  width: 2.2em;
 }

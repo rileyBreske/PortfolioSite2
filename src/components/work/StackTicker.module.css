@@ -1,0 +1,72 @@
+.ticker {
+  overflow: hidden;
+  border-block: 1px solid var(--rule);
+  padding-block: var(--space-4);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.run {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.run li {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--text-2);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.run li:hover {
+  color: var(--text);
+}
+
+/* A small accent square between items. */
+.run li::after {
+  content: "";
+  width: 0.32em;
+  height: 0.32em;
+  margin-inline: 0.9em;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: scroll 48s linear infinite;
+  }
+
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .run + .run {
+    display: none;
+  }
+
+  .run {
+    flex-wrap: wrap;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

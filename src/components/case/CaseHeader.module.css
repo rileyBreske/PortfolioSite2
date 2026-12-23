@@ -15,6 +15,27 @@
 
 .kind {
   margin-top: clamp(var(--space-6), 5vw, var(--space-8));
+  color: var(--tint, var(--accent));
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: var(--space-5);
+  background: var(--tint, var(--accent));
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title::after {
+    animation: bar 900ms var(--ease) 200ms both;
+  }
+}
+
+@keyframes bar {
+  from { transform: scaleX(0); }
 }
 
 .title {

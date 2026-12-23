@@ -1,3 +1,4 @@
+import CountUp from "../media/CountUp";
 import styles from "./FlagshipProject.module.css";
 
 /**
@@ -15,7 +16,7 @@ function FlagshipProject({ project, flip = false, actions, children }) {
     >
       <div className={`grid ${styles.head}`}>
         <div className={styles.intro}>
-          <p className="meta">{project.kind}</p>
+          <p className={`meta ${styles.kind}`}>{project.kind}</p>
           <h3 id={titleId} className={styles.title}>
             {project.title}
           </h3>
@@ -42,7 +43,9 @@ function FlagshipProject({ project, flip = false, actions, children }) {
           {project.facts?.map((fact) => (
             <div key={fact.label}>
               <dt className="meta">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd className={styles.fact}>
+                <CountUp value={fact.value} />
+              </dd>
             </div>
           ))}
           <div>

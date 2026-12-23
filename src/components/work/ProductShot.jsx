@@ -1,5 +1,6 @@
 import Picture from "../media/Picture";
 import Reveal from "../media/Reveal";
+import Tilt from "../media/Tilt";
 import styles from "./ProductShot.module.css";
 
 /**
@@ -11,12 +12,16 @@ function ProductShot({ desktop, phone }) {
   return (
     <div className={styles.panel}>
       <Reveal as="figure" className={styles.desktop}>
-        <Picture name={desktop.name} alt={desktop.alt} sizes="(max-width: 860px) 100vw, 70vw" className="lift" />
+        <Tilt max={3}>
+          <Picture name={desktop.name} alt={desktop.alt} sizes="(max-width: 860px) 100vw, 70vw" />
+        </Tilt>
         <figcaption className="meta">{desktop.caption}</figcaption>
       </Reveal>
       {phone && (
         <Reveal as="figure" className={styles.phone} delay={120}>
-          <Picture name={phone.name} alt={phone.alt} sizes="(max-width: 860px) 60vw, 18vw" className="lift" />
+          <Tilt>
+            <Picture name={phone.name} alt={phone.alt} sizes="(max-width: 860px) 60vw, 18vw" />
+          </Tilt>
           <figcaption className="meta">{phone.caption}</figcaption>
         </Reveal>
       )}

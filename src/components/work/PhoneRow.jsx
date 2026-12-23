@@ -1,5 +1,6 @@
 import Picture from "../media/Picture";
 import Reveal from "../media/Reveal";
+import Tilt from "../media/Tilt";
 import styles from "./PhoneRow.module.css";
 
 /**
@@ -13,12 +14,14 @@ function PhoneRow({ screens, label }) {
         {screens.map((screen, i) => (
           <Reveal as="li" key={screen.name} className={styles.item} delay={i * 70}>
             <figure>
-              <Picture
+              <Tilt>
+                <Picture
                 name={screen.name}
                 alt={screen.alt}
                 sizes="(max-width: 700px) 64vw, (max-width: 1400px) 17vw, 240px"
-                className={`${styles.screen} lift`}
+                className={styles.screen}
               />
+              </Tilt>
               <figcaption className="meta">{screen.caption}</figcaption>
             </figure>
           </Reveal>
