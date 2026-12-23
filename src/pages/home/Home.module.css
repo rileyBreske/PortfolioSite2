@@ -142,7 +142,3 @@
 .kicker {
   color: var(--accent);
 }
-
-.ticker {
-  margin-top: clamp(var(--space-7), 6vw, var(--space-9));
-}

@@ -7,7 +7,6 @@ import WorkList from "../../components/work/WorkList";
 import Archive from "../../components/work/Archive";
 import About from "./About";
 import LocalTime from "../../components/layout/LocalTime";
-import StackTicker from "../../components/work/StackTicker";
 import styles from "./Home.module.css";
 
 function Home() {
@@ -66,10 +65,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      <div className={styles.ticker}>
-        <StackTicker />
-      </div>
 
       <section id="work" className={`wrap ${styles.section} ${styles.work}`} aria-labelledby="work-title">
         <div className="section-head">
