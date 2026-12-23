@@ -8,7 +8,11 @@ import styles from "./FlagshipProject.module.css";
 function FlagshipProject({ project, flip = false, actions, children }) {
   const titleId = `${project.slug}-title`;
   return (
-    <article className={`${styles.project} ${flip ? styles.flip : ""}`} aria-labelledby={titleId}>
+    <article
+      className={`${styles.project} ${flip ? styles.flip : ""}`}
+      aria-labelledby={titleId}
+      style={{ "--tint": project.tint }}
+    >
       <div className={`grid ${styles.head}`}>
         <div className={styles.intro}>
           <p className="meta">{project.kind}</p>
@@ -23,7 +27,7 @@ function FlagshipProject({ project, flip = false, actions, children }) {
           <div>
             <dt className="meta">Status</dt>
             <dd>
-              <span className={styles.status} aria-hidden="true" />
+              <span className="pulse" aria-hidden="true" />
               {project.status}
             </dd>
           </div>

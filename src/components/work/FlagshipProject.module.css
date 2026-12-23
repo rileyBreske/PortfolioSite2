@@ -63,15 +63,6 @@
   color: var(--text);
 }
 
-.status {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.55em;
-  background: var(--accent);
-  vertical-align: 0.08em;
-}
-
 .media {
   margin-top: var(--space-8);
 }

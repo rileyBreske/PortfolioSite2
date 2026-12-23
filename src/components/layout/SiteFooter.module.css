@@ -37,8 +37,12 @@
   text-decoration-color: var(--accent);
 }
 
+.copy {
+  margin-top: var(--space-5);
+}
+
 .links {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
 }
 
 .colophon {

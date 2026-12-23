@@ -17,7 +17,7 @@ function PhoneRow({ screens, label }) {
                 name={screen.name}
                 alt={screen.alt}
                 sizes="(max-width: 700px) 64vw, (max-width: 1400px) 17vw, 240px"
-                className={styles.screen}
+                className={`${styles.screen} lift`}
               />
               <figcaption className="meta">{screen.caption}</figcaption>
             </figure>

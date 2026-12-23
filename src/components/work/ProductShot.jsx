@@ -11,12 +11,12 @@ function ProductShot({ desktop, phone }) {
   return (
     <div className={styles.panel}>
       <Reveal as="figure" className={styles.desktop}>
-        <Picture name={desktop.name} alt={desktop.alt} sizes="(max-width: 860px) 100vw, 70vw" />
+        <Picture name={desktop.name} alt={desktop.alt} sizes="(max-width: 860px) 100vw, 70vw" className="lift" />
         <figcaption className="meta">{desktop.caption}</figcaption>
       </Reveal>
       {phone && (
         <Reveal as="figure" className={styles.phone} delay={120}>
-          <Picture name={phone.name} alt={phone.alt} sizes="(max-width: 860px) 60vw, 18vw" />
+          <Picture name={phone.name} alt={phone.alt} sizes="(max-width: 860px) 60vw, 18vw" className="lift" />
           <figcaption className="meta">{phone.caption}</figcaption>
         </Reveal>
       )}

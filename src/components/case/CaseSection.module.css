@@ -40,3 +40,14 @@
     position: static;
   }
 }
+
+/* A short tinted tick before each section name. */
+.label::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 1px;
+  margin-right: 0.6em;
+  background: var(--tint, var(--accent));
+  vertical-align: 0.3em;
+}

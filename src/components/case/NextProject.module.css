@@ -22,7 +22,7 @@
 .arrow {
   display: inline-block;
   margin-left: 0.25em;
-  color: var(--accent);
+  color: var(--tint, var(--accent));
   transition: transform var(--dur) var(--ease);
 }
 

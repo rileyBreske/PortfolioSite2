@@ -88,3 +88,53 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero entrance: the name rises line by line, the rest fades up after it. */
+.line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.zone {
+  color: var(--text-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line > span {
+    animation: rise 900ms var(--ease) both;
+  }
+
+  .line + .line > span {
+    animation-delay: 90ms;
+  }
+
+  .kicker {
+    animation: fade-up 600ms var(--ease) both;
+  }
+
+  .heroFoot > * {
+    animation: fade-up 700ms var(--ease) both;
+    animation-delay: 320ms;
+  }
+
+  .heroFoot > * + * {
+    animation-delay: 420ms;
+  }
+}
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}

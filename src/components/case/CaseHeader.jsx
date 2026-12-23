@@ -7,7 +7,10 @@ function CaseHeader({ project, meta }) {
       <a className={`meta ${styles.back}`} href="/#work">
         <span aria-hidden="true">← </span>All work
       </a>
-      <p className={`meta ${styles.kind}`}>{project.kind} · Case study</p>
+      <p className={`meta ${styles.kind}`}>
+        <span className="pulse" aria-hidden="true" />
+        {project.kind} · Case study
+      </p>
       <h1 className={styles.title}>{project.title}</h1>
       <p className={`lede ${styles.summary}`}>{project.summary}</p>
       <dl className={styles.meta}>

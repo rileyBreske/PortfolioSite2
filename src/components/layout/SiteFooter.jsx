@@ -1,4 +1,5 @@
 import { site } from "../../content/site";
+import CopyEmail from "./CopyEmail";
 import styles from "./SiteFooter.module.css";
 
 /** Contact links and colophon, shared by every page. */
@@ -15,6 +16,9 @@ function SiteFooter() {
             <a className={styles.email} href={`mailto:${site.email}`}>
               {site.email}
             </a>
+            <div className={styles.copy}>
+              <CopyEmail email={site.email} />
+            </div>
             <ul className={`actions ${styles.links}`}>
               <li>
                 <a className="action" href={site.links.github} target="_blank" rel="noopener">

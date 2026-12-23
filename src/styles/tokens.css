@@ -102,6 +102,9 @@
   --rule: #363832;
   --rule-strong: #4a4d45;
   --on-accent: #131412;
+  /* Project accents, taken from each app's own interface. */
+  --pool: #7db4e3;
+  --roster: #e2ad5b;
 }
 
 :root[data-theme="light"] {
@@ -115,4 +118,6 @@
   --rule: #cfccc2;
   --rule-strong: #b3b0a5;
   --on-accent: #eeece5;
+  --pool: #2c6697;
+  --roster: #8f5c10;
 }

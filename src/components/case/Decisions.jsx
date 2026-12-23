@@ -17,7 +17,7 @@ function Decisions({ items }) {
           </div>
           {item.screen && (
             <Reveal as="figure" className={styles.figure}>
-              <Picture name={item.screen.name} alt={item.screen.alt} sizes="(max-width: 700px) 70vw, 260px" />
+              <Picture name={item.screen.name} alt={item.screen.alt} sizes="(max-width: 700px) 70vw, 260px" className="lift" />
             </Reveal>
           )}
         </li>

@@ -6,15 +6,21 @@ import ProductShot from "../../components/work/ProductShot";
 import WorkList from "../../components/work/WorkList";
 import Archive from "../../components/work/Archive";
 import About from "./About";
+import LocalTime from "../../components/layout/LocalTime";
 import styles from "./Home.module.css";
 
 function Home() {
   return (
     <>
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title">
-        <p className="meta">Full-stack developer</p>
+        <p className={`meta ${styles.kicker}`}>Full-stack developer</p>
         <h1 id="hero-title" className={styles.headline}>
-          Riley Breske
+          <span className={styles.line}>
+            <span>Riley</span>
+          </span>{" "}
+          <span className={styles.line}>
+            <span>Breske</span>
+          </span>
         </h1>
         <div className={`grid ${styles.heroFoot}`}>
           <dl className={styles.now}>
@@ -25,6 +31,12 @@ function Home() {
             <div>
               <dt className="meta">Working</dt>
               <dd>Commercial aquatics, Landmark Aquatic</dd>
+            </div>
+            <div>
+              <dt className="meta">Local time</dt>
+              <dd>
+                <LocalTime /> <span className={styles.zone}>in Indianapolis</span>
+              </dd>
             </div>
           </dl>
           <div className={styles.intro}>

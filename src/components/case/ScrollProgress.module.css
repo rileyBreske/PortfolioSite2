@@ -1,0 +1,24 @@
+.bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 2px;
+      background: var(--tint, var(--accent));
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

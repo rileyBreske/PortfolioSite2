@@ -14,6 +14,7 @@ import forestReport from "../assets/Political Party Classification Using Random 
  */
 export const poolShark = {
   slug: "pool-shark",
+  tint: "var(--pool)",
   tier: "flagship",
   title: "Pool Shark",
   kind: "Field operations app",
@@ -44,6 +45,7 @@ export const poolShark = {
 
 export const rosterBoss = {
   slug: "rosterboss",
+  tint: "var(--roster)",
   tier: "flagship",
   title: "RosterBoss",
   kind: "Guild planning app",

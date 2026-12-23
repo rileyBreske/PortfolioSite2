@@ -1,5 +1,6 @@
 import { poolShark, rosterBoss } from "../../content/projects";
 import CaseHeader from "../../components/case/CaseHeader";
+import ScrollProgress from "../../components/case/ScrollProgress";
 import CaseSection from "../../components/case/CaseSection";
 import { Lead, Points, Prose } from "../../components/case/Prose";
 import Decisions from "../../components/case/Decisions";
@@ -105,7 +106,8 @@ const architecture = [
 
 function PoolShark() {
   return (
-    <article>
+    <article style={{ "--tint": poolShark.tint }}>
+      <ScrollProgress />
       <CaseHeader project={poolShark} meta={meta} />
 
       <div className={`wrap ${styles.lead}`}>
