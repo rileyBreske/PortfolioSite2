@@ -12,9 +12,9 @@ function Home() {
   return (
     <>
       <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title">
-        <p className="meta">Riley Breske — Full-stack developer</p>
+        <p className="meta">Full-stack developer</p>
         <h1 id="hero-title" className={styles.headline}>
-          I build software for the real world.
+          Riley Breske
         </h1>
         <div className={`grid ${styles.heroFoot}`}>
           <dl className={styles.now}>
