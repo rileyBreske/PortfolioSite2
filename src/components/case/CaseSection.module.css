@@ -1,0 +1,42 @@
+.section {
+  margin-top: clamp(var(--space-8), 7vw, var(--space-9));
+}
+
+.grid {
+  row-gap: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  grid-column: 1 / span 3;
+  align-self: start;
+  position: sticky;
+  top: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--track-meta);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.body {
+  grid-column: 4 / span 7;
+}
+
+.bodyWide {
+  grid-column: 4 / -1;
+}
+
+@media (max-width: 900px) {
+  .label,
+  .body,
+  .bodyWide {
+    grid-column: 1 / -1;
+  }
+
+  .label {
+    position: static;
+  }
+}

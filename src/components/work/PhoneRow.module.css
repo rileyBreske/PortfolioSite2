@@ -1,0 +1,81 @@
+.panel {
+  background: var(--surface);
+  padding: var(--space-8) var(--space-7) var(--space-7);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.row:focus-visible {
+  outline-offset: 8px;
+}
+
+/* Alternate screens sit lower, so the row reads as a sequence, not a grid. */
+.item:nth-child(even) {
+  margin-top: var(--space-8);
+}
+
+.screen img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.item figcaption {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 1000px) {
+  .panel {
+    padding: var(--space-7) var(--space-5) var(--space-6);
+  }
+
+  .row {
+    gap: var(--space-4);
+  }
+
+  .item:nth-child(even) {
+    margin-top: var(--space-6);
+  }
+}
+
+/* Phones and small tablets: a swiped strip; the next screen peeks in. */
+@media (max-width: 860px) {
+  .panel {
+    padding: var(--space-6) 0 var(--space-5);
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .row {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .item {
+    flex: 0 0 min(64%, 17rem);
+    scroll-snap-align: start;
+  }
+
+  .item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .item:last-child {
+    margin-right: var(--gutter);
+  }
+}

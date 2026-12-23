@@ -1,0 +1,7 @@
+.lead {
+  margin-top: clamp(var(--space-7), 5vw, var(--space-8));
+}
+
+.archPoints {
+  margin-top: var(--space-4);
+}

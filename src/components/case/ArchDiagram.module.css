@@ -1,0 +1,81 @@
+.diagram {
+  margin-top: var(--space-7);
+  background: var(--surface);
+  padding: var(--space-6);
+}
+
+/* The request path, left to right, joined by arrows. */
+.path {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+}
+
+.node + .node::before {
+  content: "→";
+  position: absolute;
+  left: calc(var(--space-7) * -0.5);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.note {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4) var(--col-gap);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.services li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.serviceName {
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 760px) {
+  .diagram {
+    padding: var(--space-5);
+  }
+
+  .path {
+    grid-auto-flow: row;
+    gap: var(--space-6);
+  }
+
+  .node + .node::before {
+    content: "↓";
+    left: 50%;
+    top: calc(var(--space-6) * -0.5);
+  }
+}

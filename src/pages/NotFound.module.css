@@ -1,0 +1,13 @@
+.page {
+  padding-top: var(--space-9);
+}
+
+.title {
+  margin-top: var(--space-4);
+  font-size: var(--fs-mega);
+  line-height: var(--lh-tight);
+}
+
+.text {
+  margin-block: var(--space-5) var(--space-6);
+}

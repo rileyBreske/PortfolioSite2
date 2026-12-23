@@ -1,0 +1,13 @@
+.lead {
+  margin-top: clamp(var(--space-7), 5vw, var(--space-8));
+}
+
+.disclosure {
+  margin-top: var(--space-4);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.archPoints {
+  margin-top: var(--space-4);
+}

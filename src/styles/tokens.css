@@ -1,0 +1,118 @@
+/*
+ * Design tokens: the only place colours, type, spacing and motion are defined.
+ * Components use these variables; no raw hex values elsewhere.
+ */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/plex-sans-latin.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/plex-sans-italic-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Type families */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale (fluid between ~375px and ~1440px) */
+  --fs-mega: clamp(3rem, 1.55rem + 6.2vw, 7.75rem);
+  --fs-xl: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
+  --fs-lg: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --fs-md: clamp(1.1875rem, 1.07rem + 0.5vw, 1.5rem);
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9375rem;
+  --fs-meta: 0.75rem;
+
+  --lh-tight: 0.94;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --track-display: -0.035em;
+  --track-meta: 0.06em;
+  --measure: 62ch;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --section: clamp(5rem, 3rem + 7vw, 10rem);
+
+  /* Layout */
+  --max: 1360px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --col-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  --radius: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 300ms;
+  --dur-slow: 700ms;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131412;
+  --surface: #20211e;
+  --surface-2: #292a26;
+  --text: #eae8e1;
+  --text-2: #a3a69d;
+  --accent: #acb88d;
+  --rule: #363832;
+  --rule-strong: #4a4d45;
+  --on-accent: #131412;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eeece5;
+  --surface: #e3e1d9;
+  --surface-2: #d8d6cd;
+  --text: #1a1b18;
+  --text-2: #585b53;
+  --accent: #56633a;
+  --rule: #cfccc2;
+  --rule-strong: #b3b0a5;
+  --on-accent: #eeece5;
+}
