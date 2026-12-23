@@ -30,22 +30,22 @@ const meta = [
 
 const planner = [
   {
-    title: "Composition is a board, not a form.",
-    text: "Officers drag players into parties of five for 10, 20 and 40-player raids, with an explicit bench for standbys. Buff and debuff coverage updates from the lineup as it changes, so gaps show up while there’s still time to fix them.",
+    title: "Drag-and-drop groups",
+    text: "Officers drag players into groups of five for 10, 20 and 40-player raids, with a bench for standbys. Buff and debuff coverage updates as the lineup changes, so gaps are visible before raid night.",
     screen: rosterBoss.screens.buffs,
   },
   {
-    title: "Block what’s wrong, advise on the rest.",
-    text: "Some problems make a raid incorrect: double-booking a player, a full group, a character who has left the guild, or one already saved to that raid this reset. Those stop the move and say why. Role balance, empty spots and missing buffs are shown but never block, and none of it uses a modal.",
+    title: "Hard rules and soft warnings",
+    text: "Some problems make a raid invalid: a player booked twice, a full group, a character who has left the guild, or one already locked out of that raid. Those block the move and explain why. Role balance, empty spots and missing buffs show as warnings and never block. None of it uses a modal.",
   },
   {
-    title: "Never remove anyone silently.",
-    text: "When someone reports an absence after a roster is published, their slot is highlighted for an officer to replace, move or deliberately leave empty. Republishing updates the existing announcement instead of posting a new one.",
+    title: "Changes after publishing",
+    text: "If someone reports an absence after the roster is published, their slot is highlighted so an officer can replace them, move someone, or leave the spot empty on purpose. Republishing edits the existing Discord post instead of adding a new one.",
     screen: rosterBoss.screens.guild,
   },
   {
-    title: "Planning works on a phone, too.",
-    text: "The planner has its own phone layout, and double-clicking a player places them without dragging. Earlier raids work as templates, and last week can be copied forward.",
+    title: "Phone layout",
+    text: "The planner has a separate phone layout, and double-clicking a player places them without dragging. Past raids work as templates, and last week’s lineup can be copied forward.",
     screen: rosterBoss.media.phone,
   },
 ];
@@ -53,19 +53,19 @@ const planner = [
 const integrations = [
   {
     name: "Game sign-in",
-    text: "Sign-in uses the game publisher’s OAuth. A guild leader is verified against the live in-game guild roster, not by filling in a form, and rosters resync daily.",
+    text: "Sign-in uses the game publisher’s OAuth. The guild leader is verified against the live in-game guild roster instead of a form, and rosters resync daily.",
   },
   {
     name: "Members without accounts",
-    text: "Members never have to register. Officers link alts to players by hand, and when a member does sign in, their verified characters override the manual links.",
+    text: "Members never have to register. Officers link alts to players by hand, and when a member does sign in, their verified characters replace the manual links.",
   },
   {
     name: "Discord without a bot",
-    text: "Slash commands and buttons arrive as signed HTTPS requests to the web app, and announcements go out through webhooks. There is no bot process to host and the app holds no bot permissions.",
+    text: "Slash commands and buttons arrive as signed HTTPS requests to the web app, and announcements go out through webhooks. There’s no bot process to host and the app holds no bot permissions.",
   },
   {
-    name: "Privacy by default",
-    text: "Announcements mention only that raid’s own players, never everyone. Absence notes never leave the site, officers never see members’ account identifiers, and user tokens are never stored.",
+    name: "Privacy",
+    text: "Announcements mention only the players in that raid. Absence notes stay on the site, officers never see members’ account identifiers, and user tokens are never stored.",
   },
 ];
 
@@ -90,16 +90,16 @@ const architecture = [
 
 const decisions = [
   {
-    name: "Redirect, don’t restart",
-    text: "When the pilot guild proposed a roster-builder-first direction, we adopted it on the existing foundation rather than starting over.",
+    name: "Changing direction without a rewrite",
+    text: "When the pilot guild proposed putting the roster builder first, we built that on the existing code instead of starting over.",
   },
   {
     name: "Written decisions",
-    text: "Every product decision is recorded with a date. The newest entry on a topic wins, and superseded ones are marked rather than deleted.",
+    text: "Every product decision is recorded with a date. The newest entry on a topic wins, and superseded entries are marked rather than deleted.",
   },
   {
     name: "Characters come from the game",
-    text: "No manual guild or character creation. The in-game roster is the source of truth, which keeps every roster honest.",
+    text: "There’s no manual guild or character creation. The in-game roster is the only source of characters, so a roster can’t drift from the game.",
   },
 ];
 
@@ -114,12 +114,12 @@ function RosterBoss() {
       </div>
 
       <CaseSection id="overview" title="Overview">
-        <Lead>Raid night is a scheduling problem. A guild has to turn its roster into balanced groups, cover the right buffs, plan around who’s away and tell everyone where they’re playing.</Lead>
+        <Lead>Planning a guild raid means sorting the roster into balanced groups, covering the right buffs, working around absences and telling everyone where they’re playing.</Lead>
         <Prose>
           <p>
-            That work usually spreads across a spreadsheet, a calendar and a chat channel. RosterBoss puts the whole
-            loop in one place: the roster comes in from the game, officers build the raid, members report their
-            availability, and the finished roster is published to the site and to Discord.
+            Most guilds do this across a spreadsheet, a calendar and a Discord channel. RosterBoss handles it in one
+            place: the roster syncs from the game, officers build the lineup, members report their availability, and
+            the final roster is posted to the site and to Discord.
           </p>
         </Prose>
         <div className={styles.spec}>
@@ -128,13 +128,12 @@ function RosterBoss() {
       </CaseSection>
 
       <CaseSection id="role" title="My role">
-        <Lead>RosterBoss is a collaboration. I designed and built the application, and two collaborators shaped it.</Lead>
+        <Lead>RosterBoss is a collaboration. I designed and built the application, and two collaborators have shaped where it’s going.</Lead>
         <Prose>
           <p>
-            My work covers the data model, the service layer and permissions, the planner, the integrations and the
-            interface. The product’s direction comes from working closely with the leader of our pilot guild,
-            whose roster-builder-first vision reshaped the roadmap. A second contributor is reworking the release and
-            CI workflow.
+            I built the data model, the service layer and permissions, the planner, the integrations and the
+            interface. Much of the product direction comes from the leader of our pilot guild, including the decision
+            to put the roster builder first. A second contributor is reworking the release and CI workflow.
           </p>
         </Prose>
       </CaseSection>
@@ -144,7 +143,7 @@ function RosterBoss() {
       </CaseSection>
 
       <CaseSection id="integrations" title="Integrations">
-        <Lead>The hard parts live at the edges: proving who someone is in the game, and reaching players in Discord without running a bot.</Lead>
+        <Lead>Most of the difficult work was in the integrations: verifying who someone is in the game, and reaching players in Discord without running a bot.</Lead>
         <Points items={integrations} />
         <DevPlaceholder shot="A published roster in Discord, and the member’s phone page for reporting an absence" />
       </CaseSection>
@@ -176,11 +175,11 @@ function RosterBoss() {
       </CaseSection>
 
       <CaseSection id="status" title="Status">
-        <Lead>RosterBoss is live at rosterboss.io and in use by its pilot guild.</Lead>
+        <Lead>Live at rosterboss.io and used by its pilot guild.</Lead>
         <Prose>
           <p>
-            Next on the list are the gaps that real use has surfaced, such as filtering the calendar by team when a
-            guild runs several. The source is private.
+            Current work comes from issues found in real use, such as filtering the calendar by team for guilds that
+            run more than one. The source code is private.
           </p>
         </Prose>
       </CaseSection>

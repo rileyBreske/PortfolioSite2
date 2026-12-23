@@ -10,7 +10,7 @@ function SiteFooter() {
           <h2 id="contact-title">Contact</h2>
         </div>
         <div className={`grid ${styles.body}`}>
-          <p className={`meta ${styles.note}`}>Open to new opportunities</p>
+          <p className={`meta ${styles.note}`}>Email is the best way to reach me</p>
           <div className={styles.main}>
             <a className={styles.email} href={`mailto:${site.email}`}>
               {site.email}

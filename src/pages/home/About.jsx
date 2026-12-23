@@ -29,23 +29,22 @@ function About() {
           />
         </Reveal>
         <div className={styles.text}>
-          <p className={styles.statement}>I build for the work that happens away from a desk.</p>
+          <p className={styles.statement}>I study computer science and maintain commercial pools.</p>
           <div className={`prose ${styles.prose}`}>
             <p>
-              Before software, there was weightlifting. I spent nine years competing, including time on Team USA, and
-              came away with two national titles, an international medal and a habit I still rely on: decide what
-              matters, measure it honestly, and get a little better every session.
+              I competed in weightlifting for nine years, including time on Team USA, and won two national titles and
+              an international medal. Training taught me to pick a few things that matter, track them honestly and
+              improve them a little at a time. I work the same way now.
             </p>
             <p>
-              I’m finishing my Bachelor of Computer Science at Auburn University and working as a commercial
-              aquatic technician at Landmark Aquatic, keeping pools and their equipment running. That work keeps me
-              close to the people software tends to forget: crews on the road, owners juggling schedules, and systems
-              that have to work in the sun with no signal.
+              I’m working toward a B.S. in Computer Science at Auburn University while working as a commercial
+              aquatic technician at Landmark Aquatic, where I service pools and their equipment. That job shows me
+              how field crews actually work: on their phones, between stops, often without signal.
             </p>
             <p>
-              It’s also where my projects start. Pool Shark came from a problem I knew from inside the
-              industry. RosterBoss started with a guild that needed a better way to plan its raids. What interests me
-              most is product development, automation, and the place where software meets real-world infrastructure.
+              Pool Shark came out of problems I saw on the job. RosterBoss started with a guild that needed a better
+              way to plan. I’m most interested in product work, automation and software that supports physical
+              operations.
             </p>
           </div>
           <dl className={styles.facts}>

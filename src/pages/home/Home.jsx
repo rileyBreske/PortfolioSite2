@@ -29,8 +29,8 @@ function Home() {
           </dl>
           <div className={styles.intro}>
             <p className="lede">
-              Full-stack developer with a background in competitive athletics, field operations and product
-              development.
+              I design, build and run web apps, from the database to the interface. Two are in use today: an
+              operations app for a pool service company and a planning tool for gaming communities.
             </p>
             <p className={`meta ${styles.location}`}>Based in {site.location}</p>
             <div className={`actions ${styles.actions}`}>

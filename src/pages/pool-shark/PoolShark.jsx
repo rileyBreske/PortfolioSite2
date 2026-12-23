@@ -20,19 +20,25 @@ const meta = [
 ];
 
 const constraints = [
-  { name: "In the field", text: "Phones, outdoors, between stops, often in direct sun and often with weak or no signal." },
-  { name: "No IT staff", text: "Five users and nobody to maintain servers. Nothing could need patching or babysitting." },
+  {
+    name: "In the field",
+    text: "Phones, outdoors, between stops, often in direct sun and often with weak or no signal.",
+  },
+  {
+    name: "No IT staff",
+    text: "Five users and nobody to look after servers, so nothing could need patching or monitoring.",
+  },
   {
     name: "Existing habits",
-    text: "The weekly timesheet text had a format the owner already used for payroll. The app had to produce exactly that.",
+    text: "The owner already used a specific weekly timesheet format for payroll. The app had to produce exactly that.",
   },
   {
     name: "Private data",
     text: "Customer addresses and gate codes are visible only to signed-in crew. There is no public sign-up.",
   },
   {
-    name: "Deliberately small",
-    text: "Not payroll, not billing, not a customer portal, not GPS tracking. The non-goals were written down first.",
+    name: "Small on purpose",
+    text: "No payroll, billing, customer portal or GPS tracking. I wrote the non-goals down before starting.",
   },
 ];
 
@@ -48,28 +54,28 @@ const features = [
 
 const decisions = [
   {
-    title: "The clock is the home screen.",
-    text: "The most frequent action gets the most space: one dominant button, the running time and the week’s total. A database rule makes a second open shift impossible, so a nervous double tap can’t create overlapping hours.",
+    title: "Time clock on the home screen",
+    text: "Clocking in and out is the most common action, so it gets the most room: one large button, the running time and the week’s total. A database constraint allows only one open shift per person, so a double tap can’t create overlapping hours.",
     screen: screen["poolshark-clock"],
   },
   {
-    title: "Routes follow the paper lists.",
-    text: "Many pools are serviced twice a week. Instead of two routes that drift apart, a paired route runs on both days with one stop order, and a stop serviced once is marked \u201cSat only\u201d, the way the printed lists already worked.",
+    title: "Routes that match the printed lists",
+    text: "Many pools are serviced twice a week. A paired route runs on both days with one stop order, and a stop serviced on only one of those days is marked “Sat only”, the same way the printed lists worked.",
     screen: screen["poolshark-route"],
   },
   {
-    title: "Built for no signal.",
-    text: "Opening today’s route preloads every stop, so pool pages open in a dead zone. A service report is saved on the phone as a draft and only cleared once the server confirms the email went out.",
+    title: "Works without signal",
+    text: "Opening today’s route preloads every stop, so pool pages still open with no signal. Service reports are saved on the phone as drafts and only cleared after the server confirms the email was sent.",
     screen: screen["poolshark-pool"],
   },
   {
-    title: "Repairs are a queue, not a conversation.",
-    text: "Anyone can flag broken equipment in a sentence. The owner sees every open repair on the overview and moves it through Open, Waiting and Fixed, and the crew can see a problem is already known.",
+    title: "Repairs as a queue",
+    text: "Anyone can flag broken equipment with a short description. The owner sees every open repair on the overview and moves it from Open to Waiting to Fixed, and the crew can see that a problem has already been reported.",
     screen: screen["poolshark-overview"],
   },
   {
-    title: "Edit once, everyone sees it.",
-    text: "The owner edits a route in one place. A one-day change is a snapshot for that date and never touches the weekly template, and saving the stop order is all-or-nothing.",
+    title: "Editing routes",
+    text: "The owner edits each route in one place. A change for a single day is saved for that date only and leaves the weekly template alone. Saving a new stop order either fully succeeds or changes nothing.",
     screen: screen["poolshark-editor"],
   },
 ];
@@ -108,16 +114,16 @@ function PoolShark() {
       </div>
 
       <CaseSection id="problem" title="Problem">
-        <Lead>Pool service runs on small, time-sensitive facts: who’s working, which pools are on today’s route, which gate code changed, which pump is leaking.</Lead>
+        <Lead>The company ran on group texts and a paper notebook: hours, routes, gate codes and equipment problems all went through them.</Lead>
         <Prose>
           <p>
-            At this company, those facts lived in group texts and a paper notebook. Hours were typed out by hand and
-            texted to the owner each week. Route changes and gate codes travelled by message and scrolled away.
-            Equipment problems went into the notebook, when they made it there.
+            Technicians typed their hours out by hand and texted them to the owner each week. Route changes and gate
+            codes went out by message and got buried. Equipment problems were written in the notebook, when someone
+            remembered.
           </p>
           <p>
-            I knew this workflow from working in the industry, so I started with the people in it: technicians on
-            phones between stops, and an owner who needed the whole picture without having to ask for it.
+            I work in the industry, so I started with the people doing the work: technicians on their phones between
+            stops, and an owner who needed to know what was happening without calling around.
           </p>
         </Prose>
       </CaseSection>
@@ -127,16 +133,16 @@ function PoolShark() {
       </CaseSection>
 
       <CaseSection id="solution" title="Solution">
-        <Lead>One installable web app with two faces. Technicians land on a time clock with today’s route beneath it; the owner lands on a live crew overview with open repairs.</Lead>
+        <Lead>One installable web app with two home screens. Technicians see a time clock with today’s route under it. The owner sees who is working and which repairs are open.</Lead>
         <Points items={features} />
       </CaseSection>
 
-      <CaseSection id="decisions" title="Key UX decisions" wide>
+      <CaseSection id="decisions" title="Design decisions" wide>
         <Decisions items={decisions} />
       </CaseSection>
 
       <CaseSection id="architecture" title="Architecture" wide>
-        <Lead>One Next.js app on Cloudflare Workers with a D1 database. No separate API server and nothing to patch.</Lead>
+        <Lead>A single Next.js app on Cloudflare Workers with a D1 database. There’s no separate API server and no server to patch.</Lead>
         <ArchDiagram
           label="Pool Shark architecture"
           path={[
@@ -155,12 +161,12 @@ function PoolShark() {
       </CaseSection>
 
       <CaseSection id="outcome" title="Outcome">
-        <Lead>Pool Shark has been in production since November 2026 for the owner and four technicians, covering about 300 pools.</Lead>
+        <Lead>In production since November 2026, used by the owner and four technicians across about 300 pools.</Lead>
         <Prose>
           <p>
-            Timesheets, route changes, service reports and repairs that used to travel by text and notebook now live
-            in one place, and the weekly timesheet arrives in the format the owner already uses. I designed it, built
-            it, deployed it and still maintain it.
+            Hours, route changes, service reports and repairs are in one app instead of spread across texts and a
+            notebook. The weekly timesheet still comes out in the format the owner uses for payroll. I designed,
+            built and deployed it, and I still maintain it.
           </p>
         </Prose>
       </CaseSection>
