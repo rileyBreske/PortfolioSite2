@@ -1,0 +1,72 @@
+.exhibit {
+  position: relative;
+  --mark: 14px;
+  --off: -18px;
+}
+
+/* Four corner marks: two on the figure, two on the trailing span. */
+.exhibit::before,
+.exhibit::after,
+.crop::before,
+.crop::after {
+  content: "";
+  position: absolute;
+  width: var(--mark);
+  height: var(--mark);
+  border: 0 solid var(--rule-strong);
+  pointer-events: none;
+}
+
+.exhibit::before {
+  top: var(--off);
+  left: var(--off);
+  border-width: 1px 0 0 1px;
+}
+
+.exhibit::after {
+  top: var(--off);
+  right: var(--off);
+  border-width: 1px 1px 0 0;
+}
+
+.crop::before {
+  bottom: var(--off);
+  left: var(--off);
+  border-width: 0 0 1px 1px;
+}
+
+.crop::after {
+  bottom: var(--off);
+  right: var(--off);
+  border-width: 0 1px 1px 0;
+}
+
+.fig {
+  position: absolute;
+  bottom: calc(100% + 26px);
+  left: 6px;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.fig b {
+  margin-right: 1.2em;
+  font-weight: 500;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .exhibit {
+    --mark: 10px;
+    --off: -11px;
+  }
+
+  .fig {
+    bottom: calc(100% + 20px);
+    left: 0;
+    font-size: 0.6875rem;
+  }
+}
