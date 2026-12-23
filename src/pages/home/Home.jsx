@@ -2,7 +2,7 @@ import { archive, poolShark, rosterBoss, secondary } from "../../content/project
 import { site } from "../../content/site";
 import FlagshipProject from "../../components/work/FlagshipProject";
 import PhoneRow from "../../components/work/PhoneRow";
-import FeatureSpec from "../../components/work/FeatureSpec";
+import ProductShot from "../../components/work/ProductShot";
 import WorkList from "../../components/work/WorkList";
 import Archive from "../../components/work/Archive";
 import About from "./About";
@@ -85,7 +85,7 @@ function Home() {
               </>
             }
           >
-            <FeatureSpec features={rosterBoss.features} label="RosterBoss workflows" />
+            <ProductShot desktop={rosterBoss.media.desktop} phone={rosterBoss.media.phone} />
           </FlagshipProject>
         </div>
       </section>

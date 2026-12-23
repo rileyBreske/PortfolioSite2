@@ -30,9 +30,14 @@ crop43() {
   echo "$TMP/$2.png"
 }
 
-for n in clock route pool repairs editor; do
-  encode "$SRC/poolshark-$n.jpg" "poolshark-$n" 490
+# Product screens, captured from each app running locally with demo data.
+for n in clock route pool report overview editor; do
+  encode "$SRC/poolshark-$n.jpg" "poolshark-$n" 800 480
 done
+for n in planner-phone buffs-phone guild-phone; do
+  encode "$SRC/rosterboss-$n.jpg" "rosterboss-$n" 800 480
+done
+encode "$SRC/rosterboss-planner.jpg" rosterboss-planner 2400 1400 800
 
 # ProfilerV2 is cropped below its header (it shows a personal email address).
 encode "$(crop43 profilerv2.png profilerv2 120)" profilerv2 1080 640

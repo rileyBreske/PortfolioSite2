@@ -9,7 +9,7 @@ import styles from "./PhoneRow.module.css";
 function PhoneRow({ screens, label }) {
   return (
     <div className={styles.panel}>
-      <ul className={styles.row} tabIndex={0} aria-label={label}>
+      <ul className={styles.row} tabIndex={0} aria-label={label} style={{ "--count": screens.length }}>
         {screens.map((screen, i) => (
           <Reveal as="li" key={screen.name} className={styles.item} delay={i * 70}>
             <figure>

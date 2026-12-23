@@ -7,6 +7,7 @@ import ArchDiagram from "../../components/case/ArchDiagram";
 import NextProject from "../../components/case/NextProject";
 import DevPlaceholder from "../../components/case/DevPlaceholder";
 import FeatureSpec from "../../components/work/FeatureSpec";
+import ProductShot from "../../components/work/ProductShot";
 import styles from "./RosterBoss.module.css";
 
 const meta = [
@@ -31,6 +32,7 @@ const planner = [
   {
     title: "Composition is a board, not a form.",
     text: "Officers drag players into parties of five for 10, 20 and 40-player raids, with an explicit bench for standbys. Buff and debuff coverage updates from the lineup as it changes, so gaps show up while there’s still time to fix them.",
+    screen: rosterBoss.screens.buffs,
   },
   {
     title: "Block what’s wrong, advise on the rest.",
@@ -39,10 +41,12 @@ const planner = [
   {
     title: "Never remove anyone silently.",
     text: "When someone reports an absence after a roster is published, their slot is highlighted for an officer to replace, move or deliberately leave empty. Republishing updates the existing announcement instead of posting a new one.",
+    screen: rosterBoss.screens.guild,
   },
   {
     title: "Planning works on a phone, too.",
     text: "The planner has its own phone layout, and double-clicking a player places them without dragging. Earlier raids work as templates, and last week can be copied forward.",
+    screen: rosterBoss.media.phone,
   },
 ];
 
@@ -105,8 +109,8 @@ function RosterBoss() {
       <CaseHeader project={rosterBoss} meta={meta} />
 
       <div className={`wrap ${styles.lead}`}>
-        <FeatureSpec features={rosterBoss.features} label="RosterBoss workflows" />
-        <DevPlaceholder shot="Raid planner on desktop, about 2880px wide, demo guild data" />
+        <ProductShot desktop={rosterBoss.media.desktop} phone={rosterBoss.media.phone} />
+        <p className={`meta ${styles.disclosure}`}>{rosterBoss.disclosure}</p>
       </div>
 
       <CaseSection id="overview" title="Overview">
@@ -118,6 +122,9 @@ function RosterBoss() {
             availability, and the finished roster is published to the site and to Discord.
           </p>
         </Prose>
+        <div className={styles.spec}>
+          <FeatureSpec features={rosterBoss.features} label="RosterBoss workflows" stacked />
+        </div>
       </CaseSection>
 
       <CaseSection id="role" title="My role">
@@ -134,7 +141,6 @@ function RosterBoss() {
 
       <CaseSection id="planner" title="The planner" wide>
         <Decisions items={planner} />
-        <DevPlaceholder shot="Planner phone layout, and the buff and debuff coverage panel" />
       </CaseSection>
 
       <CaseSection id="integrations" title="Integrations">

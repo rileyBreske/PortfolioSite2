@@ -33,12 +33,13 @@ export const poolShark = {
   caseStudy: "/work/pool-shark/",
   disclosure: "Private internal app. Screenshots use demo data.",
   media: [
-    { name: "poolshark-clock", caption: "Time clock", alt: "Pool Shark time clock with a running shift, a Clock Out button and the week’s hours" },
-    { name: "poolshark-route", caption: "Today’s route", alt: "A technician’s route for the day, stops in order, one marked with an alert" },
-    { name: "poolshark-pool", caption: "Pool details", alt: "A pool’s page with an important alert, crew notes and a flagged repair" },
-    { name: "poolshark-repairs", caption: "Owner overview", alt: "The owner’s overview with crew status and open repairs" },
-    { name: "poolshark-editor", caption: "Route editor", alt: "The route editor for a two-day route with per-day stops" },
+    { name: "poolshark-clock", caption: "Time clock", alt: "Pool Shark home for a technician: a running shift timer, Clock Out button and the week's hours" },
+    { name: "poolshark-route", caption: "Today’s route", alt: "Today's route with four stops in order, one with an alert and one needing a service report" },
+    { name: "poolshark-pool", caption: "Pool details", alt: "A pool's page with an important alert, Open in Maps, the filter date, notes and a flagged repair" },
+    { name: "poolshark-overview", caption: "Owner overview", alt: "The owner's overview: who is working now, and open repairs by pool" },
+    { name: "poolshark-editor", caption: "Route editor", alt: "The route editor for a Tuesday and Friday route: technician, upcoming days and ordered stops" },
   ],
+  reportScreen: { name: "poolshark-report", caption: "Service report", alt: "The service report form: chlorine, pH, filter cleaned and interventions" },
 };
 
 export const rosterBoss = {
@@ -56,8 +57,15 @@ export const rosterBoss = {
   stack: ["Next.js 16", "React", "TypeScript", "PostgreSQL", "Drizzle ORM", "Render", "GitHub Actions"],
   live: "https://rosterboss.io",
   caseStudy: "/work/rosterboss/",
-  // Real screenshots pending. Until then the project is set in type.
-  media: [],
+  disclosure: "Screens from the demo guild: invented players, never synced.",
+  media: {
+    desktop: { name: "rosterboss-planner", caption: "Raid planner", alt: "The RosterBoss raid planner: buff and debuff coverage on the left, eight groups of five in the middle, and the character list on the right" },
+    phone: { name: "rosterboss-planner-phone", caption: "Planner on a phone", alt: "The raid planner's phone layout, with groups in two columns and Buffs, Players and Publish along the bottom" },
+  },
+  screens: {
+    buffs: { name: "rosterboss-buffs-phone", caption: "Coverage sheet", alt: "The phone planner's buffs and utilities sheet, with covered buffs ticked and missing ones crossed out" },
+    guild: { name: "rosterboss-guild-phone", caption: "Needs attention", alt: "The guild overview on a phone, listing a late player and a draft raid under Needs attention" },
+  },
   features: [
     { name: "Roster sync", text: "Characters come from the in-game roster, synced daily. Nothing is created by hand." },
     { name: "Composition", text: "Drag-and-drop parties of five for 10, 20 and 40-player raids, with a bench." },

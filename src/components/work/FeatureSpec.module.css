@@ -60,3 +60,9 @@
     gap: var(--space-1);
   }
 }
+
+/* In a narrow column (the case study), set each name above its text. */
+.stacked .item {
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+}

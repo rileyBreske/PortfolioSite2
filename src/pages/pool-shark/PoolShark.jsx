@@ -9,6 +9,7 @@ import PhoneRow from "../../components/work/PhoneRow";
 import styles from "./PoolShark.module.css";
 
 const screen = Object.fromEntries(poolShark.media.map((m) => [m.name, m]));
+const allScreens = [...poolShark.media.slice(0, 3), poolShark.reportScreen, ...poolShark.media.slice(3)];
 
 const meta = [
   { label: "Role", value: poolShark.role },
@@ -64,7 +65,7 @@ const decisions = [
   {
     title: "Repairs are a queue, not a conversation.",
     text: "Anyone can flag broken equipment in a sentence. The owner sees every open repair on the overview and moves it through Open, Waiting and Fixed, and the crew can see a problem is already known.",
-    screen: screen["poolshark-repairs"],
+    screen: screen["poolshark-overview"],
   },
   {
     title: "Edit once, everyone sees it.",
@@ -102,7 +103,7 @@ function PoolShark() {
       <CaseHeader project={poolShark} meta={meta} />
 
       <div className={`wrap ${styles.lead}`}>
-        <PhoneRow screens={poolShark.media} label="Pool Shark screens" />
+        <PhoneRow screens={allScreens} label="Pool Shark screens" />
         <p className={`meta ${styles.disclosure}`}>{poolShark.disclosure}</p>
       </div>
 

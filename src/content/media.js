@@ -9,11 +9,16 @@
 const files = import.meta.glob("../assets/img/*.{avif,webp}", { eager: true, import: "default" });
 
 const size = {
-  "poolshark-clock": [490, 1000],
-  "poolshark-route": [490, 1000],
-  "poolshark-pool": [490, 1000],
-  "poolshark-repairs": [490, 1000],
-  "poolshark-editor": [490, 1000],
+  "poolshark-clock": [1170, 2532],
+  "poolshark-route": [1170, 2532],
+  "poolshark-pool": [1170, 2532],
+  "poolshark-report": [1170, 2532],
+  "poolshark-overview": [1170, 2532],
+  "poolshark-editor": [1170, 2532],
+  "rosterboss-planner": [2880, 1800],
+  "rosterboss-planner-phone": [1170, 2532],
+  "rosterboss-buffs-phone": [1170, 2532],
+  "rosterboss-guild-phone": [1170, 2532],
   profilerv2: [1080, 810],
   rosterrecap: [1080, 810],
   "mash-elite": [1080, 810],

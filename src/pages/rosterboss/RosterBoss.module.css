@@ -5,3 +5,13 @@
 .archPoints {
   margin-top: var(--space-4);
 }
+
+.disclosure {
+  margin-top: var(--space-4);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.spec {
+  margin-top: var(--space-6);
+}
