@@ -43,15 +43,17 @@
 @media (max-width: 860px) {
   .panel {
     margin-inline: calc(var(--gutter) * -1);
+    padding: 0;
   }
 
   .row {
     display: flex;
     gap: var(--space-4);
     overflow-x: auto;
+    overflow-y: hidden; /* sideways only; auto would let it drift up and down */
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
-    padding-inline: var(--gutter);
+    padding: 1px var(--gutter);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
@@ -65,11 +67,15 @@
     scroll-snap-align: start;
   }
 
-  .item:nth-child(even) {
-    margin-top: 0;
+  /* Screens reached by swiping are simply there: no rising into place. */
+  .row .item[data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 
-  .item:last-child {
-    margin-right: var(--gutter);
+  .item:nth-child(even) {
+    margin-top: 0;
   }
 }

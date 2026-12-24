@@ -66,4 +66,8 @@
   .meta > div {
     border-bottom: 1px solid var(--rule);
   }
+
+  .meta > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }

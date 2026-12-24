@@ -515,6 +515,25 @@
 /* ================= Phone ================= */
 
 @media (max-width: 640px) {
+  /* Half above and half below each project: one section between any two. */
+  .ps,
+  .rb {
+    padding-block: calc(var(--section) / 2);
+  }
+
+  .ps {
+    padding-top: calc(var(--section) * 0.75);
+  }
+
+  .work + .section {
+    padding-top: calc(var(--section) / 2);
+  }
+
+  .psStage,
+  .rbStage {
+    margin-top: calc(var(--section) + 0.5rem); /* the caption hangs above */
+  }
+
   .hand {
     height: 390px;
   }

@@ -106,6 +106,14 @@
   --dur-slow: 700ms;
 }
 
+/* Phones: one column, so the same rhythm needs less room. */
+@media (max-width: 640px) {
+  :root {
+    --section: 5rem;
+    --block: 2rem;
+  }
+}
+
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
