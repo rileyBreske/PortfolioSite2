@@ -124,8 +124,8 @@ function PoolShark() {
             remembered.
           </p>
           <p>
-            I work in the industry, so I started with the people doing the work: technicians on their phones between
-            stops, and an owner who needed to know what was happening without calling around.
+            I was one of those technicians, so I knew who it was for. The techs needed something quick to use on a
+            phone between stops. The owner wanted to know what was going on without calling everyone.
           </p>
         </Prose>
       </CaseSection>
@@ -166,9 +166,9 @@ function PoolShark() {
         <Lead>In production since November 2026, used by the owner and four technicians across about 300 pools.</Lead>
         <Prose>
           <p>
-            Hours, route changes, service reports and repairs are in one app instead of spread across texts and a
-            notebook. The weekly timesheet still comes out in the format the owner uses for payroll. I designed,
-            built and deployed it, and I still maintain it.
+            Hours, route changes, service reports and repairs all live in one app now, not in a text thread and a
+            notebook. The weekly timesheet still comes out in the exact format the owner already used for payroll. I
+            still maintain it and fix things when the crew reports them.
           </p>
         </Prose>
       </CaseSection>

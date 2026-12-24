@@ -37,7 +37,7 @@ const planner = [
   },
   {
     title: "Hard rules and soft warnings",
-    text: "Some problems make a raid invalid: a player booked twice, a full group, a character who has left the guild, or one already locked out of that raid. Those block the move and explain why. Role balance, empty spots and missing buffs show as warnings and never block. None of it uses a modal.",
+    text: "Some problems make a raid invalid: a player booked twice, a full group, a character who has left the guild, or one already locked out of that raid. Those block the move and explain why. Role balance, empty spots and missing buffs only show warnings. No pop-ups.",
   },
   {
     title: "Changes after publishing",
@@ -130,7 +130,7 @@ function RosterBoss() {
       </CaseSection>
 
       <CaseSection id="role" title="My role">
-        <Lead>RosterBoss is a collaboration. I designed and built the application, and two collaborators have shaped where it’s going.</Lead>
+        <Lead>I designed and built the app. Two other people have had a big say in where it’s going.</Lead>
         <Prose>
           <p>
             I built the data model, the service layer and permissions, the planner, the integrations and the
@@ -145,7 +145,7 @@ function RosterBoss() {
       </CaseSection>
 
       <CaseSection id="integrations" title="Integrations">
-        <Lead>Most of the difficult work was in the integrations: verifying who someone is in the game, and reaching players in Discord without running a bot.</Lead>
+        <Lead>The integrations took the most work. I had to confirm who someone is in the game, and get messages into Discord without running a bot.</Lead>
         <Points items={integrations} />
         <DevPlaceholder shot="A published roster in Discord, and the member’s phone page for reporting an absence" />
       </CaseSection>

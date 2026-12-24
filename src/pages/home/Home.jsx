@@ -12,8 +12,8 @@ const [clock, route, pool] = poolShark.media;
 /** One-line descriptions for the homepage; the case studies carry the detail. */
 const blurbs = {
   profilerv2: "Daily readiness check-ins for Olympic weightlifters. Demo with sample data.",
-  rosterrecap: "One dashboard for all your fantasy football leagues. Demo with sample data.",
-  "mash-elite": "A redesigned storefront and checkout for a strength coaching company.",
+  rosterrecap: "Every fantasy football league you’re in, on one page. Demo with sample data.",
+  "mash-elite": "Freelance redesign of a strength coaching company’s online store and checkout.",
 };
 
 /** Newest first. */
@@ -43,8 +43,8 @@ function Home() {
             Selected work
           </Decode>
           <p>
-            I build software end to end, work with physical systems, and like figuring out how things work.{" "}
-            <strong>Two of my projects are in production right now.</strong>
+            Web apps, mostly, built from the database up.{" "}
+            <strong>The first two have real users right now: a pool service crew and a gaming guild.</strong>
           </p>
         </header>
 
@@ -58,8 +58,8 @@ function Home() {
                 <ProjectName project={ps} />
               </Decode>
               <p className={styles.summary}>
-                The app a pool service company runs its day on: hours, routes, service reports and repairs for an owner
-                and four technicians.
+                A pool service company in Florida uses this every day. The owner and four techs clock in, pull up their
+                route, send service reports and flag broken equipment from their phones.
               </p>
               <ul className={styles.tags} aria-label="Built with">
                 {["Next.js", "Cloudflare Workers", "D1", "Offline-ready"].map((t) => (
@@ -102,8 +102,9 @@ function Home() {
                 <ProjectName project={rb} />
               </Decode>
               <p className={styles.summary}>
-                A planner for online gaming guilds: the roster syncs from the game, officers build lineups by drag and
-                drop, and the final roster posts to Discord. Built with a pilot guild and a second contributor.
+                Guild officers use it to put together raid groups. It pulls the roster from the game, lets them drag
+                players into groups, and posts the final lineup to Discord. I built it with one guild testing it
+                along the way and another developer helping out.
               </p>
               <div className={`actions ${styles.actions}`}>
                 <a className="action" href={rb.caseStudy}>

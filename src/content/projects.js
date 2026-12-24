@@ -25,7 +25,7 @@ export const poolShark = {
   summary:
     "An operations app for a pool service company in Florida. The owner and four technicians use it for hours, routes, service reports and repairs across about 300 pools.",
   story:
-    "I work in the industry, so I knew the problem firsthand. I designed and built the app, deployed it and still maintain it.",
+    "I was a technician there, so I knew the problem firsthand. I designed and built the app, deployed it, and I still maintain it.",
   stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "Better Auth", "Resend"],
   facts: [
     { label: "Pools", value: "~300" },

@@ -1,437 +1,189 @@
 <!DOCTYPE html>
-<!-- saved from url=(0073)file:///Users/rileybreske/Downloads/Resumes/Riley-Breske-Resume-2026.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
     <title>Riley Breske — Resume</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      @page { size: letter; margin: 0; }
       body {
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 10.5pt;
-        color: #1a1a1a;
-        line-height: 1.5;
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 44px 52px;
-      }
-
-      /* ── Header ── */
-      .header {
-        text-align: center;
-        margin-bottom: 18px;
-      }
-      .header h1 {
-        font-size: 26pt;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-      }
-      .header .contact {
         font-size: 9.5pt;
-        color: #444;
-        margin-top: 5px;
+        color: #1a1a1a;
+        line-height: 1.38;
+        max-width: 816px;
+        margin: 0 auto;
+        padding: 30px 46px;
       }
+      a { color: inherit; text-decoration: none; }
 
-      /* ── Section ── */
-      .section {
-        margin-bottom: 15px;
-      }
+      .header { text-align: center; margin-bottom: 10px; }
+      .header h1 { font-size: 22pt; font-weight: 700; letter-spacing: 0.5px; }
+      .header .contact { font-size: 9pt; color: #444; margin-top: 3px; }
+
+      .section { margin-bottom: 9px; }
       .section-title {
-        font-size: 10pt;
+        font-size: 9.5pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1.2px;
         border-bottom: 1.5px solid #1a1a1a;
-        padding-bottom: 3px;
-        margin-bottom: 9px;
+        padding-bottom: 2px;
+        margin-bottom: 6px;
       }
 
-      /* ── Summary ── */
-      .summary {
-        font-size: 10pt;
-        color: #222;
-      }
+      .summary { color: #222; }
 
-      /* ── Skills ── */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: 130px 1fr;
-        gap: 4px 12px;
-      }
-      .skill-label {
-        font-weight: 600;
-        font-size: 10pt;
-      }
-      .skill-value {
-        font-size: 10pt;
-      }
+      .skills-grid { display: grid; grid-template-columns: 118px 1fr; gap: 2px 12px; }
+      .skill-label { font-weight: 600; }
 
-      /* ── Experience ── */
-      .entry {
-        margin-bottom: 11px;
-      }
-      .entry-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .entry-title {
-        font-weight: 700;
-        font-size: 10.5pt;
-      }
-      .entry-date {
-        font-size: 9.5pt;
-        color: #555;
-        white-space: nowrap;
-        margin-left: 10px;
-      }
-      .entry-sub {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .entry-company {
-        font-style: italic;
-        font-size: 10pt;
-        color: #333;
-      }
-      .entry-location {
-        font-size: 9.5pt;
-        color: #555;
-      }
-      ul {
-        margin-left: 16px;
-        margin-top: 4px;
-      }
-      li {
-        margin-bottom: 2px;
-        font-size: 10pt;
-      }
+      .entry { margin-bottom: 6px; }
+      .row { display: flex; justify-content: space-between; align-items: baseline; }
+      .title { font-weight: 700; font-size: 10pt; }
+      .title .stack { font-weight: 400; color: #555; font-size: 9pt; }
+      .date { font-size: 9pt; color: #555; white-space: nowrap; margin-left: 10px; }
+      .company { font-style: italic; color: #333; }
+      .company-inline { font-weight: 400; font-style: italic; color: #333; }
 
-      /* ── Projects ── */
-      .project {
-        margin-bottom: 9px;
-      }
-      .project-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .project-name {
-        font-weight: 700;
-        font-size: 10.5pt;
-      }
-      .project-date {
-        font-size: 9.5pt;
-        color: #555;
-        white-space: nowrap;
-        margin-left: 10px;
-      }
-      .project-desc {
-        font-size: 10pt;
-        color: #222;
-        margin-top: 2px;
-      }
+      ul { margin-left: 15px; margin-top: 2px; }
+      li { margin-bottom: 1px; }
 
-      /* ── Education ── */
-      .edu-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .edu-school {
-        font-weight: 700;
-        font-size: 11pt;
-      }
-      .edu-date {
-        font-size: 9.5pt;
-        color: #555;
-      }
-      .edu-degree {
-        font-style: italic;
-        font-size: 10pt;
-        margin-top: 1px;
-      }
-
-      @media print {
-        body {
-          padding: 20px 32px;
-        }
-      }
+      .additional { font-size: 9pt; color: #333; }
     </style>
   </head>
   <body>
-    <!-- ══ HEADER ══ -->
     <div class="header">
       <h1>Riley Breske</h1>
-      <div class="contact">Indianapolis, IN &nbsp;|&nbsp; 301.399.0419 &nbsp;|&nbsp; rileybreske@outlook.com &nbsp;|&nbsp; RileyBreske.dev</div>
+      <div class="contact">
+        Indianapolis, IN &nbsp;|&nbsp; 301.399.0419 &nbsp;|&nbsp; rileybreske@outlook.com &nbsp;|&nbsp;
+        <a href="https://rileybreske.dev">RileyBreske.dev</a> &nbsp;|&nbsp; <a href="https://github.com/rileyBreske">github.com/rileyBreske</a>
+      </div>
     </div>
 
-    <!-- ══ SUMMARY ══ -->
     <div class="section">
       <div class="section-title">Summary</div>
       <p class="summary">
-        Computer Science student at Auburn University with 7+ years of professional experience spanning software development, digital operations, and
-        data-driven environments. Team USA Olympic Weightlifting member and 2x National Champion — bringing elite discipline, consistency, and a
-        results-oriented mindset. Proficient in full-stack development, cloud architecture, and Agile practices. Eager to contribute immediately and
-        grow within a technology-forward organization.
+        Full-stack developer finishing a B.S. in Computer Science at Auburn University. I build software for people who use it at work: my
+        current app runs daily operations for a pool service crew. Field work taught me to learn the job first.
       </p>
     </div>
 
-    <!-- ══ SKILLS ══ -->
     <div class="section">
       <div class="section-title">Skills</div>
       <div class="skills-grid">
         <span class="skill-label">Languages</span>
-        <span class="skill-value">C, C++, Java, JavaScript, TypeScript, Python, PHP, SQL, R</span>
+        <span>TypeScript, JavaScript, Python, Java, C, C++, SQL, PHP, R, Bash</span>
 
         <span class="skill-label">Frameworks</span>
-        <span class="skill-value">React, Next.js, Node.js, NestJS, Spring Boot, Drizzle ORM, pandas, scikit-learn</span>
+        <span>React, Next.js, Node.js, NestJS, Spring Boot, Drizzle ORM, Better Auth, pandas, scikit-learn</span>
 
-        <span class="skill-label">Databases</span>
-        <span class="skill-value">PostgreSQL, MySQL, SQLite (Cloudflare D1), Supabase</span>
+        <span class="skill-label">Data</span>
+        <span>PostgreSQL, MySQL, SQLite (Cloudflare D1), Supabase</span>
 
         <span class="skill-label">Cloud / DevOps</span>
-        <span class="skill-value">AWS, Cloudflare Workers, Docker, Vercel, Netlify, CI/CD, GitHub Actions, OAuth2/JWT</span>
+        <span>Cloudflare Workers, AWS, Vercel, Render, Docker, GitHub Actions, CI/CD, OAuth2/JWT</span>
 
         <span class="skill-label">Systems / Tools</span>
-        <span class="skill-value">Linux (CentOS, Ubuntu), OS/161, Sys/161, gcc, gdb, make, vim, VirtualBox, Git, GitLab</span>
+        <span>Linux (Ubuntu, CentOS), Git, gcc, gdb, make, vim, OS/161</span>
       </div>
     </div>
 
-    <!-- ══ PROJECTS ══ -->
     <div class="section">
       <div class="section-title">Projects</div>
 
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Pool Shark — Field Operations App</span>
-          <span class="project-date">Nov 2026 – Present</span>
+      <div class="entry">
+        <div class="row">
+          <span class="title">Pool Shark — Field Operations App <span class="stack">· Next.js, TypeScript, Cloudflare Workers, D1</span></span>
+          <span class="date">May 2026 – Present</span>
         </div>
-        <p class="project-desc">
-          Mobile-first PWA in production for a pool service company (owner + 4 technicians, ~300 pools), replacing texts and a paper notebook.
-          Built with Next.js, TypeScript, Cloudflare Workers, D1 (SQLite), and Drizzle ORM; role-based access with Better Auth. Time clock and
-          timesheets, two-day route scheduling with one-date overrides, customer service-report emails with photos via Resend (idempotent
-          retries), and equipment repair tracking. Versioned migrations, offline support, and 136 automated tests against a real database.
-        </p>
+        <ul>
+          <li>In daily use by a pool service company (owner + 4 technicians, ~300 pools), replacing group texts and a paper notebook.</li>
+          <li>Planned the product and set up the project; built it alongside AI coding tools, directing each feature and reviewing the code.</li>
+          <li>Time clock, route scheduling, photo service reports by email, repair tracking, offline support, 136 tests, nightly backups.</li>
+        </ul>
       </div>
 
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Operating Systems Kernel Projects — Auburn University (CPSC 3500)</span>
-          <span class="project-date">2025–2026</span>
+      <div class="entry">
+        <div class="row">
+          <span class="title">RosterBoss — Guild Planning App <span class="stack">· Next.js, PostgreSQL, Drizzle, Render</span></span>
+          <span class="date">2026 – Present</span>
         </div>
-        <p class="project-desc">
-          Implemented lock and condition variable synchronization primitives in the OS/161 kernel, applying them to solve a multi-threaded concurrent
-          resource-sharing problem involving race conditions and deadlock avoidance. Separately designed and implemented a CPU scheduler supporting
-          FCFS, Round Robin, and Priority scheduling policies via event-driven simulation on a CentOS/Linux environment. Tools: C, gcc, gdb, make,
-          vim, VS Code, OS/161, Sys/161, Git.
-        </p>
+        <ul>
+          <li>Live raid planner for online gaming guilds, designed and built with a pilot guild and one other developer.</li>
+          <li>Daily roster sync from the game, drag-and-drop lineups with coverage checks, and roster posts to Discord.</li>
+        </ul>
       </div>
 
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Roster Recap</span>
-          <span class="project-date">Aug 2025 – Present</span>
+      <div class="entry">
+        <div class="row">
+          <span class="title">Operating Systems Kernel Projects <span class="stack">· C, Linux, OS/161, gdb</span></span>
+          <span class="date">2025 – 2026</span>
         </div>
-        <p class="project-desc">
-          Serverless Next.js platform integrating the Sleeper REST API into Supabase (Postgres) via Edge Functions and Vercel Cron. Engineered
-          relational schemas and idempotent upserts for secure multi-tenant data. Applied ISR caching for performance and scalability with planned
-          Twilio SMS integration. Emphasizes cloud architecture, OAuth2/JWT security, and API-driven workflows.
-        </p>
+        <ul>
+          <li>Locks and condition variables in the OS/161 kernel, tested under 32-thread runs and debugged with gdb.</li>
+          <li>CPU scheduler simulator with FCFS, Round Robin, and Priority policies.</li>
+        </ul>
       </div>
 
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Portfolio Site</span>
-          <span class="project-date">Sep 2024 – Present</span>
+      <div class="entry">
+        <div class="row">
+          <span class="title">RosterRecap &amp; ProfilerV2 <span class="stack">· Next.js, Supabase, Vercel</span></span>
+          <span class="date">2024 – 2025</span>
         </div>
-        <p class="project-desc">
-          Responsive React/TypeScript portfolio with REST API integration for dynamic content. Implemented CI/CD pipelines via Netlify and GitHub
-          Actions, secure HTTPS (TLS/SSL), and automated testing. Designed with modern UI/UX, accessibility, and SEO optimization.
-        </p>
-      </div>
-
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">ProfilerV2</span>
-          <span class="project-date">Jun 2024 – Aug 2024</span>
-        </div>
-        <p class="project-desc">
-          Full-stack Next.js/TypeScript application using Supabase (PostgreSQL + RLS) for authentication and secure data storage. Designed REST APIs
-          and caching strategies delivering real-time athlete readiness dashboards. Deployed via Vercel CI/CD and GitHub Actions with automated
-          testing and version control.
-        </p>
-      </div>
-
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">MashElite.com</span>
-          <span class="project-date">Nov 2023 – Apr 2024</span>
-        </div>
-        <p class="project-desc">
-          Led redesign and deployment of an e-commerce site using WordPress + WooCommerce REST APIs hosted on AWS S3. Improved UI/UX and checkout
-          flow. Implemented CI/CD workflows, SEO optimization, and TLS/SSL security.
-        </p>
-      </div>
-
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Political Party Classification — Random Forest</span>
-          <span class="project-date">Nov 2023</span>
-        </div>
-        <p class="project-desc">
-          Machine learning classification model in R using Random Forests with feature selection, regression, and cross-validation. Achieved 99.8%
-          accuracy and AUC = 1.0. Built reproducible pipelines for data preprocessing, model training, and evaluation.
-        </p>
-      </div>
-
-      <div class="project">
-        <div class="project-header">
-          <span class="project-name">Exploratory Data Analysis: Airline Delays</span>
-          <span class="project-date">Aug 2023</span>
-        </div>
-        <p class="project-desc">
-          EDA on flight delays using R, ggplot2, and regression models. Identified 97% correlation (R²=0.95) between day-of-week and average delays,
-          disproving flight volume as a predictive factor. Produced visualizations and statistical insights demonstrating data storytelling and
-          pattern recognition.
-        </p>
+        <ul>
+          <li>RosterRecap: fantasy football dashboard that syncs the Sleeper API into Postgres with Edge Functions and Vercel Cron.</li>
+          <li>ProfilerV2: athlete readiness tracker for Olympic weightlifters, with Supabase auth and row-level security.</li>
+        </ul>
       </div>
     </div>
 
-    <!-- ══ EXPERIENCE ══ -->
     <div class="section">
       <div class="section-title">Experience</div>
 
       <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Service Technician</span>
-          <span class="entry-date">Nov 2026 – Present</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">Landmark Aquatic</span>
-          <span class="entry-location">Indianapolis, IN</span>
-        </div>
+        <div class="row"><span class="title">Service Technician <span class="company-inline">· Landmark Aquatic, Indianapolis, IN</span></span><span class="date">Nov 2026 – Present</span></div>
         <ul>
-          <li>Service and maintain commercial pools and their equipment, keeping systems running safely for daily operation.</li>
-          <li>Diagnose equipment problems in the field and document the work for each site and its owner.</li>
+          <li>Troubleshoot chemical controllers, control boards, and equipment interlocks at commercial pools across IN, OH, IL, and KY.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Grocery Replenishment Specialist</span>
-          <span class="entry-date">Aug 2024 – Nov 2026</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">Publix</span>
-          <span class="entry-location">Santa Rosa Beach, FL</span>
-        </div>
+        <div class="row"><span class="title">Pool Technician <span class="company-inline">· Pool Shark, Santa Rosa Beach, FL</span></span><span class="date">Aug 2024 – Nov 2026</span></div>
         <ul>
-          <li>
-            Optimized replenishment workflows by analyzing stock rotation patterns, reducing out-of-stock frequency across high-volume departments.
-          </li>
-          <li>Collaborated with managers to streamline replenishment schedules, consistently meeting daily productivity goals.</li>
-          <li>Mentored new associates on procedures, product rotation, and safety protocols.</li>
+          <li>Ran a route of 80+ accounts on my own and trained new techs; built the app above for this crew.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Digital Media Manager</span>
-          <span class="entry-date">Oct 2023 – Aug 2024</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">Rise Indoor Sports</span>
-          <span class="entry-location">Advance, NC</span>
-        </div>
+        <div class="row"><span class="title">Digital Media Manager <span class="company-inline">· Rise Indoor Sports, Advance, NC</span></span><span class="date">Oct 2023 – Aug 2024</span></div>
         <ul>
-          <li>Built and maintained riseindoorsports.com using WordPress + WooCommerce, improving monthly visits by 200%.</li>
-          <li>Integrated APIs and third-party systems (Constant Contact), managing full-stack development end-to-end.</li>
-          <li>Applied data analytics to social media and email campaigns, driving +1,500% engagement through iterative optimization.</li>
-          <li>Designed brand assets using Adobe Illustrator and Photoshop; coordinated cross-functional teams using Agile practices.</li>
+          <li>Built and ran riseindoorsports.com (WordPress), up 200% in monthly visits; freelance redesign of MashElite.com.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Strength &amp; Conditioning Intern</span>
-          <span class="entry-date">Jun 2022 – Aug 2022</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">Lenoir-Rhyne University</span>
-          <span class="entry-location">Hickory, NC</span>
-        </div>
+        <div class="row"><span class="title">Account Merchandiser <span class="company-inline">· Pepsi, Tuscaloosa, AL</span></span><span class="date">Aug 2016 – Jul 2021</span></div>
         <ul>
-          <li>
-            Designed training programs for collegiate athletes using data-driven performance metrics (speed, strength, recovery), applying iterative
-            refinement similar to Agile sprint cycles.
-          </li>
-          <li>Educated athletes on technique and safety, developing ability to communicate technical concepts clearly to non-technical audiences.</li>
+          <li>Managed high-volume retail accounts on my own for five years, working with store managers and distribution.</li>
         </ul>
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Health Enthusiast</span>
-          <span class="entry-date">Feb 2022 – Nov 2023</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">The Vitamin Shoppe</span>
-          <span class="entry-location">Hickory, NC</span>
-        </div>
-        <ul>
-          <li>
-            Gathered customer requirements, identified trends, and mapped them to product solutions — mirroring requirements analysis in software
-            development.
-          </li>
-          <li>Simplified complex product information for customers; contributed to onboarding and training of new employees.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Account Merchandiser</span>
-          <span class="entry-date">Aug 2016 – Jul 2021</span>
-        </div>
-        <div class="entry-sub">
-          <span class="entry-company">Pepsi</span>
-          <span class="entry-location">Tuscaloosa, AL</span>
-        </div>
-        <ul>
-          <li>
-            Managed inventory and product placement across multiple high-volume retail accounts, developing workflow optimization and logistics
-            planning skills.
-          </li>
-          <li>Analyzed sales trends and customer demand to drive data-informed replenishment decisions.</li>
-          <li>
-            Coordinated with store managers and distribution teams across cross-functional operations, consistently meeting tight productivity goals.
-          </li>
-        </ul>
-      </div>
+      <p class="additional">
+        <strong>Also:</strong> Publix, Grocery Replenishment (2024–26) &nbsp;·&nbsp; The Vitamin Shoppe (2022–23) &nbsp;·&nbsp; Lenoir-Rhyne University, S&amp;C Intern (2022)
+      </p>
     </div>
 
-    <!-- ══ EDUCATION ══ -->
     <div class="section">
       <div class="section-title">Education</div>
-      <div class="edu-header">
-        <span class="edu-school">Auburn University</span>
-        <span class="edu-date">Aug 2021 – Present</span>
+      <div class="row">
+        <span class="title">Auburn University</span>
+        <span class="date">CS coursework complete Dec 2026</span>
       </div>
-      <div class="edu-degree">B.S. Computer Science &nbsp;·&nbsp; GPA: 3.48</div>
-      <ul style="margin-top: 5px">
-        <li>Dean's List — Fall 2025, Spring 2026</li>
-        <li>Member, Society for Collegiate Leadership &amp; Achievement (SCLA)</li>
-        <li>
-          Coursework: Data Structures, Algorithms, Programming Languages, Web Design, Database I &amp; II, Principles of Software Design, Discrete
-          Structures, Operating Systems
-        </li>
-        <li>Olympic Weightlifting Athlete — 2x National Champion, 1x International Medalist (Team USA)</li>
+      <div class="company">B.S. Computer Science (expected May 2027) &nbsp;·&nbsp; GPA 3.48 &nbsp;·&nbsp; Dean's List every semester since Fall 2025</div>
+      <ul>
+        <li>Coursework: Operating Systems, Data Structures, Algorithms, Software Design, Databases I &amp; II, Web Design</li>
+        <li>Team USA Olympic Weightlifting: 2x National Champion, 1x International Medalist</li>
       </ul>
     </div>
-  
-
-</body></html>
+  </body>
+</html>

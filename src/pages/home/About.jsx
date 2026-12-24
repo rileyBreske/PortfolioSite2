@@ -17,17 +17,17 @@ function About() {
           About
         </Decode>
         <Decode as="p" className={styles.lead}>
-          I’m studying computer science at Auburn and building software people use every day.
+          I’m finishing a CS degree at Auburn and I fix commercial pools for a living.
         </Decode>
         <div className={styles.aboutBody}>
           <p>
-            Most of my work is full-stack product development, from the data model to the last detail of the interface. I
-            also work as a service technician at Landmark Aquatic, maintaining commercial equipment.
+            Most of what I build is full-stack web apps, usually Next.js and Postgres. My day job is service tech at
+            Landmark Aquatic, where I work on chemical controllers, pumps and control boards across four states. Pool
+            Shark came out of doing that kind of work and watching the paperwork pile up.
           </p>
           <p>
-            Before all of this I spent nine years in Olympic weightlifting, competed for Team USA, and won two national
-            titles and an international medal. I’m interested in automation, good tools and design that respects the
-            person using it.
+            I’ve also spent nine years in Olympic weightlifting. I’ve competed for Team USA, won two national titles
+            and medaled internationally.
           </p>
         </div>
         <dl className={styles.facts}>
