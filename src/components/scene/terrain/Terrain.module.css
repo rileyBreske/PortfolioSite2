@@ -1,0 +1,21 @@
+.terrain canvas,
+.terrain img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: arrive 1200ms ease-out;
+}
+
+@keyframes arrive {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrain canvas,
+  .terrain img {
+    animation: none;
+  }
+}

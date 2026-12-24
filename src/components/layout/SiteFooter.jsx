@@ -1,3 +1,4 @@
+import Decode from "../media/Decode";
 import { site } from "../../content/site";
 import CopyEmail from "./CopyEmail";
 import styles from "./SiteFooter.module.css";
@@ -8,12 +9,14 @@ function SiteFooter() {
   return (
     <footer id="contact" className={styles.footer} aria-labelledby="contact-title">
       <div className="wrap">
-        <h2 id="contact-title" className={styles.label}>
+        <Decode as="h2" id="contact-title" className="section-title">
           Contact
-        </h2>
+        </Decode>
         <a className={styles.email} href={`mailto:${site.email}`}>
-          {user}
-          <span>@{domain}</span>
+          <Decode>
+            {user}
+            <span className={styles.domain}>@{domain}</span>
+          </Decode>
         </a>
         <div className={styles.row}>
           <CopyEmail email={site.email} />

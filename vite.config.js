@@ -7,6 +7,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 // Each page is its own HTML file, so deep links work on static hosting
 // (Netlify) without redirect rules, and every page has its own metadata.
+// dev/ is left out on purpose: it holds development tools that never ship.
 const pages = {
   home: "index.html",
   poolShark: "work/pool-shark/index.html",
@@ -18,14 +19,14 @@ const pages = {
 // saved theme before first paint so the page never flashes the wrong theme.
 const sharedHead = `
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#131412" />
+    <meta name="theme-color" content="#0b0b0b" />
     <script>
       (function () {
         var t = null;
         try { t = localStorage.getItem("rb-theme"); } catch (e) {}
         var theme = t === "light" ? "light" : "dark";
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#EEECE5" : "#131412";
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#ececec" : "#0b0b0b";
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

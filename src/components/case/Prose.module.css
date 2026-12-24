@@ -1,5 +1,5 @@
 .lead {
-  font-size: var(--fs-md);
+  font-size: var(--fs-lead);
   line-height: 1.45;
   max-width: 40ch;
   text-wrap: pretty;
@@ -14,8 +14,12 @@
 }
 
 .points {
-  margin-top: var(--space-6);
+  margin-top: var(--block);
   max-width: 52rem;
+}
+
+.points:first-child {
+  margin-top: 0;
 }
 
 .points > div {

@@ -1,10 +1,10 @@
 .page {
-  padding-top: var(--space-9);
+  padding-top: var(--section);
 }
 
 .title {
   margin-top: var(--space-4);
-  font-size: var(--fs-mega);
+  font-size: var(--fs-title);
   line-height: var(--lh-tight);
 }
 

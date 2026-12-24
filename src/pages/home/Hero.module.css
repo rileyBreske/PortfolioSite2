@@ -1,0 +1,119 @@
+/* The opening scene. Strictly neutral grey in both themes, so the projects
+   below bring the first colour on the page. */
+
+.hero {
+  /* Same left edge as every section below. */
+  --inset: max(var(--gutter), (100% - var(--max)) / 2);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: max(100svh, 22rem);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.terrain {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The land sinks into the page's own background (see the curve in
+   terrain/shaders.js), so there is no seam to hide. The page's still grain only
+   takes over from the hero's live grain at the bottom, where nothing moves
+   beneath it. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: min(18%, 11rem);
+  background: var(--grain);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000);
+  pointer-events: none;
+}
+
+.identity {
+  padding: calc(var(--nav-clear) + 1rem) var(--inset)
+    calc(clamp(2.25rem, 6.5vh, 5.5rem) + env(safe-area-inset-bottom));
+  padding-left: max(var(--inset), env(safe-area-inset-left));
+}
+
+.name {
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin-top: 0.5rem;
+  font-size: var(--fs-body);
+  color: var(--text-2);
+}
+
+.work {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: clamp(0.75rem, 1.6vh, 1.25rem);
+  font-size: var(--fs-body);
+}
+
+.line {
+  padding-bottom: 0.15em;
+  border-bottom: 1px solid var(--text-2);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.work:hover .line {
+  border-color: currentColor;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+.work:hover .arrow {
+  transform: translateY(3px);
+}
+
+.motion {
+  position: absolute;
+  right: max(calc(var(--inset) - 0.9375rem), env(safe-area-inset-right));
+  bottom: calc(clamp(2.25rem, 6.5vh, 5.5rem) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.motion:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+.motion svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: currentColor;
+}
+
+.hero :focus-visible {
+  outline-color: var(--text);
+}

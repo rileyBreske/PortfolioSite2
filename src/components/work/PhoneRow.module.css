@@ -1,13 +1,12 @@
 .panel {
-  background: var(--surface);
-  padding: var(--space-8) var(--space-7) var(--space-7);
   overflow: hidden;
+  padding: 1px; /* room for the hairline around each screen */
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-6);
   align-items: start;
 }
 
@@ -22,7 +21,7 @@
 
 .screen img {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 14px;
   box-shadow: 0 0 0 1px var(--rule);
 }
 
@@ -31,10 +30,6 @@
 }
 
 @media (max-width: 1000px) {
-  .panel {
-    padding: var(--space-7) var(--space-5) var(--space-6);
-  }
-
   .row {
     gap: var(--space-4);
   }
@@ -47,7 +42,6 @@
 /* Phones and small tablets: a swiped strip; the next screen peeks in. */
 @media (max-width: 860px) {
   .panel {
-    padding: var(--space-6) 0 var(--space-5);
     margin-inline: calc(var(--gutter) * -1);
   }
 

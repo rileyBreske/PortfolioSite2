@@ -1,3 +1,4 @@
+import Decode from "../media/Decode";
 import Reveal from "../media/Reveal";
 import styles from "./Exhibit.module.css";
 
@@ -9,8 +10,10 @@ function Exhibit({ number, caption, className = "", children }) {
   return (
     <Reveal as="figure" className={`${styles.exhibit} ${className}`}>
       <figcaption className={styles.fig}>
-        <b>fig. {number}</b>
-        {caption}
+        <Decode>
+          <b>fig. {number}</b>
+          {caption}
+        </Decode>
       </figcaption>
       {children}
       <span className={styles.crop} aria-hidden="true" />

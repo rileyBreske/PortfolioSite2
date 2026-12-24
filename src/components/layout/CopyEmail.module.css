@@ -5,7 +5,7 @@
   padding: var(--space-2) var(--space-4);
   background: transparent;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--text-2);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),

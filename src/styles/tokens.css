@@ -49,20 +49,20 @@
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Type scale (fluid between ~375px and ~1440px) */
-  --fs-mega: clamp(3rem, 1.55rem + 6.2vw, 7.75rem);
-  --fs-xl: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
-  --fs-lg: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
-  --fs-md: clamp(1.1875rem, 1.07rem + 0.5vw, 1.5rem);
-  --fs-body: 1.0625rem;
-  --fs-sm: 0.9375rem;
+  /* Type scale. Four sizes for the whole site; hierarchy comes from space,
+     weight and grey, not from size.
+     title: names. lead: opening statements. body: everything read or clicked.
+     meta: mono labels and captions. */
+  --fs-title: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+  --fs-lead: clamp(1.125rem, 1.03rem + 0.36vw, 1.25rem);
+  --fs-body: 0.875rem;
   --fs-meta: 0.75rem;
 
-  --lh-tight: 0.94;
+  --lh-tight: 1.05;
   --lh-snug: 1.15;
   --lh-body: 1.6;
   --track-display: -0.035em;
-  --track-meta: 0.06em;
+  --track-meta: 0;
   --measure: 62ch;
 
   /* Space */
@@ -75,13 +75,29 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --section: clamp(5rem, 3rem + 7vw, 10rem);
+
+  /* Page rhythm. --section separates topics; --block separates a heading or
+     statement from what it introduces. */
+  --section: clamp(7rem, 4rem + 10vw, 13rem);
+  --block: clamp(2.5rem, 2rem + 2vw, 4rem);
 
   /* Layout */
   --max: 1360px;
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
   --col-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
   --radius: 2px;
+  --radius-panel: 12px;
+
+  /* Floating navigation */
+  --nav-inset: max(1.5rem, env(safe-area-inset-top));
+  --nav-height: 2.625rem;
+  --nav-clear: calc(var(--nav-inset) + var(--nav-height) + 1.25rem);
+
+  /* Film grain for the pages: 256px tiles of soft neutral specks
+     (scripts/make-grain.py), behind the content so text and screenshots stay
+     clean. The hero draws its own, moving grain. */
+  --grain-dark: url("../assets/grain-dark.webp") 0 0 / 256px 256px;
+  --grain-light: url("../assets/grain-light.webp") 0 0 / 256px 256px;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -93,31 +109,38 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131412;
-  --surface: #20211e;
-  --surface-2: #292a26;
-  --text: #eae8e1;
-  --text-2: #a3a69d;
-  --accent: #acb88d;
-  --rule: #363832;
-  --rule-strong: #4a4d45;
-  --on-accent: #131412;
-  /* Project accents, taken from each app's own interface. */
-  --pool: #7db4e3;
-  --roster: #e2ad5b;
+  --grain: var(--grain-dark);
+  --bg: #0b0b0b; /* also FLOOR in terrain/shaders.js */
+  --surface: #161616;
+  --surface-2: #1f1f1f;
+  --text: #ececec;
+  --text-2: #9c9c9c;
+  --accent: #ececec;
+  --rule: #262626;
+  --rule-strong: #424242;
+  --on-accent: #0b0b0b;
+  /* Navigation: one flat, muted pane. The lens dims (or lifts) what passes
+     behind it, so the links stay readable over any screenshot. */
+  --glass: rgb(120 120 120 / 0.14);
+  --glass-solid: rgb(56 56 56);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --glass-lens: blur(2px) brightness(0.7);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eeece5;
-  --surface: #e3e1d9;
-  --surface-2: #d8d6cd;
-  --text: #1a1b18;
-  --text-2: #585b53;
-  --accent: #56633a;
-  --rule: #cfccc2;
-  --rule-strong: #b3b0a5;
-  --on-accent: #eeece5;
-  --pool: #2c6697;
-  --roster: #8f5c10;
+  --grain: var(--grain-light);
+  --bg: #ececec; /* also PAPER in terrain/shaders.js */
+  --surface: #e0e0e0;
+  --surface-2: #d5d5d5;
+  --text: #161616;
+  --text-2: #565656;
+  --accent: #161616;
+  --rule: #cdcdcd;
+  --rule-strong: #b0b0b0;
+  --on-accent: #ececec;
+  --glass: rgb(240 240 240 / 0.3);
+  --glass-solid: rgb(246 246 246);
+  --glass-line: rgb(0 0 0 / 0.07);
+  --glass-lens: blur(2px) contrast(0.45) brightness(1.4);
 }

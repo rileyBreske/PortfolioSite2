@@ -67,6 +67,6 @@
   .fig {
     bottom: calc(100% + 20px);
     left: 0;
-    font-size: 0.6875rem;
+    font-size: var(--fs-meta);
   }
 }

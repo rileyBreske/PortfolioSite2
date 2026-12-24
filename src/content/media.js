@@ -22,7 +22,11 @@ const size = {
   profilerv2: [1080, 810],
   rosterrecap: [1080, 810],
   "mash-elite": [1080, 810],
-  portrait: [1122, 1402],
+  "portrait-cutout": [1122, 1188],
+  "terrain-landscape": [2560, 1440],
+  "terrain-portrait": [1080, 2160],
+  "terrain-landscape-light": [2560, 1440],
+  "terrain-portrait-light": [1080, 2160],
 };
 
 const sources = {};

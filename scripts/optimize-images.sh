@@ -45,4 +45,27 @@ encode "$(crop43 rosterrecap.png rosterrecap 1)" rosterrecap 1080 640
 encode "$(crop43 mash-elite.png mash-elite 1)" mash-elite 1080 640
 encode "$SRC/portrait.jpg" portrait 1120 640
 
+# Homepage terrain, shown only when WebGL isn't available. These are saved frames
+# of the live shader: open /dev/terrain.html?bare&t=0 at 2560x1440
+# and 1080x2160 and save each as a lossless WebP. 10-bit AVIF avoids banding.
+# scene <source file> <output name> <width...>
+scene() {
+  local file=$1 name=$2; shift 2
+  for w in "$@"; do
+    cwebp -quiet -q 84 -m 6 -resize "$w" 0 "$file" -o "$OUT/$name-$w.webp"
+    sips -s format png --resampleWidth "$w" "$file" --out "$TMP/$name.png" >/dev/null
+    avifenc -q 64 -d 10 -s 4 "$TMP/$name.png" "$OUT/$name-$w.avif" >/dev/null
+  done
+}
+# The portrait without its background (cut out from portrait.jpg), with alpha.
+for w in 1120 640; do
+  cwebp -quiet -q 84 -alpha_q 90 -m 6 -resize "$w" 0 "$SRC/portrait-cutout.png" -o "$OUT/portrait-cutout-$w.webp"
+  sips --resampleWidth "$w" "$SRC/portrait-cutout.png" --out "$TMP/cutout.png" >/dev/null
+  avifenc -q 62 --qalpha 80 -s 4 "$TMP/cutout.png" "$OUT/portrait-cutout-$w.avif" >/dev/null
+done
+scene "$SRC/terrain-landscape.webp" terrain-landscape 2560 1440
+scene "$SRC/terrain-portrait.webp" terrain-portrait 1080
+scene "$SRC/terrain-landscape-light.webp" terrain-landscape-light 2560 1440
+scene "$SRC/terrain-portrait-light.webp" terrain-portrait-light 1080
+
 echo "Wrote $(ls "$OUT" | wc -l | tr -d ' ') files to $OUT"

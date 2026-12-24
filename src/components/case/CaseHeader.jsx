@@ -1,3 +1,5 @@
+import Decode from "../media/Decode";
+import ProjectName from "../work/ProjectName";
 import styles from "./CaseHeader.module.css";
 
 /** Case-study title block: title, summary and a row of project metadata. */
@@ -7,16 +9,19 @@ function CaseHeader({ project, meta }) {
       <a className={`meta ${styles.back}`} href="/#work">
         <span aria-hidden="true">← </span>All work
       </a>
-      <p className={`meta ${styles.kind}`}>
-        <span className="pulse" aria-hidden="true" />
+      <Decode as="p" className={`meta ${styles.kind}`}>
         {project.kind} · Case study
-      </p>
-      <h1 className={styles.title}>{project.title}</h1>
+      </Decode>
+      <Decode as="h1" className={styles.title}>
+        <ProjectName project={project} />
+      </Decode>
       <p className={`lede ${styles.summary}`}>{project.summary}</p>
       <dl className={styles.meta}>
         {meta.map((item) => (
           <div key={item.label}>
-            <dt className="meta">{item.label}</dt>
+            <Decode as="dt" className="meta">
+              {item.label}
+            </Decode>
             <dd>{item.value}</dd>
           </div>
         ))}

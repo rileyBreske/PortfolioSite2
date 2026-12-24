@@ -2,9 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-top: clamp(110px, 10vw, 140px);
-  padding: clamp(64px, 7vw, 90px) 0 36px;
-  border-top: 1px solid var(--rule);
+  padding: var(--section) 0 36px;
 }
 
 /* A soft light rising from below the page. */
@@ -20,33 +18,25 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 7%, transparent), transparent);
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-2);
-}
-
 .email {
   display: inline-block;
   margin-top: 18px;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 0.6rem + 6.4vw, 6.25rem);
+  font-size: var(--fs-title);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.055em;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
   transition: color var(--dur) var(--ease);
 }
 
-.email span {
+.domain {
   font-weight: 300;
   color: var(--text-2);
   transition: color var(--dur) var(--ease);
 }
 
-.email:hover span {
+.email:hover .domain {
   color: var(--text);
 }
 
@@ -63,7 +53,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
 }
 
 .links a {
@@ -80,7 +70,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-top: clamp(48px, 5vw, 72px);
+  margin-top: calc(var(--section) / 2);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
   color: var(--text-2);
@@ -88,7 +78,7 @@
 
 @media (max-width: 640px) {
   .email {
-    font-size: 7.6vw;
+    font-size: min(var(--fs-title), 7.6vw);
     white-space: nowrap;
   }
 }

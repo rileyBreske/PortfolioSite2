@@ -1,18 +1,11 @@
 .lead {
-  margin-top: clamp(var(--space-7), 5vw, var(--space-8));
+  margin-top: var(--block);
 }
 
 .disclosure {
   margin-top: var(--space-4);
-  text-transform: none;
-  letter-spacing: 0.02em;
 }
 
 .archPoints {
-  margin-top: var(--space-4);
-}
-
-.lead > :first-child {
-  background: color-mix(in srgb, var(--tint, var(--accent)) 9%, var(--surface));
-  box-shadow: inset 0 2px 0 var(--tint, var(--accent));
+  margin-top: var(--block);
 }

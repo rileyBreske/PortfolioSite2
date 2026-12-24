@@ -1,24 +1,16 @@
 .section {
-  margin-top: clamp(var(--space-8), 7vw, var(--space-9));
+  margin-top: var(--section);
 }
 
 .grid {
   row-gap: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
 }
 
 .label {
   grid-column: 1 / span 3;
   align-self: start;
   position: sticky;
-  top: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: var(--track-meta);
-  line-height: 1.5;
-  text-transform: uppercase;
+  top: var(--nav-clear);
 }
 
 .body {
@@ -41,27 +33,12 @@
   }
 }
 
-/* A short tinted tick before each section name. */
-.label::before {
-  content: "";
-  display: inline-block;
-  width: 0.9em;
-  height: 1px;
-  margin-right: 0.6em;
-  background: var(--tint, var(--accent));
-  vertical-align: 0.3em;
-  transition: width var(--dur) var(--ease);
-}
-
+/* The section being read is a step brighter than the others. */
 .label {
   color: var(--text-2);
   transition: color var(--dur) var(--ease);
 }
 
 .section[data-active] .label {
-  color: var(--tint, var(--accent));
-}
-
-.section[data-active] .label::before {
-  width: 2.2em;
+  color: var(--text);
 }

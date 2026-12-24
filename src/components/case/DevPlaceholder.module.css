@@ -6,7 +6,7 @@
   padding: var(--space-6);
   border: 1px dashed var(--accent);
   color: var(--accent);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
 }
 
 .box .meta {

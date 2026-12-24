@@ -1,56 +1,43 @@
 .toggle {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: var(--space-2) 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  padding: 0;
   border: 0;
   background: none;
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: var(--track-meta);
-  text-transform: uppercase;
-  color: var(--text-2);
+  color: var(--nav-text-2);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease);
 }
 
+.toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.5rem 0.25rem;
+  border-radius: 8px;
+  background: var(--nav-tint);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
 .toggle:hover {
-  color: var(--text);
+  color: var(--nav-text);
 }
 
-/* A half-filled circle: the filled half is the current theme's text colour. */
-.swatch {
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-  transition: transform var(--dur) var(--ease);
+.toggle:hover::before {
+  opacity: 1;
 }
 
-.swatch[data-theme="light"] {
-  transform: rotate(180deg);
-}
-
-/* Phones: the circle alone, with a larger tap target. */
-@media (max-width: 480px) {
-  .toggle {
-    padding: var(--space-3);
-    margin-right: calc(var(--space-3) * -1);
-  }
-
-  .text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  .swatch {
-    width: 0.875rem;
-    height: 0.875rem;
-  }
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

@@ -1,3 +1,5 @@
+import Decode from "../../components/media/Decode";
+import Picture from "../../components/media/Picture";
 import styles from "./Home.module.css";
 
 const facts = [
@@ -10,11 +12,13 @@ const facts = [
 function About() {
   return (
     <section id="about" className={`wrap ${styles.section}`} aria-labelledby="about-title">
-      <div className={styles.head}>
-        <h2 id="about-title">About</h2>
-      </div>
       <div className={styles.about}>
-        <p className={styles.lead}>I’m studying computer science at Auburn and building software people use every day.</p>
+        <Decode as="h2" id="about-title" className="section-title">
+          About
+        </Decode>
+        <Decode as="p" className={styles.lead}>
+          I’m studying computer science at Auburn and building software people use every day.
+        </Decode>
         <div className={styles.aboutBody}>
           <p>
             Most of my work is full-stack product development, from the data model to the last detail of the interface. I
@@ -29,11 +33,17 @@ function About() {
         <dl className={styles.facts}>
           {facts.map((f) => (
             <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+              <Decode as="dt">{f.label}</Decode>
+              <Decode as="dd">{f.value}</Decode>
             </div>
           ))}
         </dl>
+        <Picture
+          name="portrait-cutout"
+          alt="Riley Breske in a worn cap and dark hoodie, looking up and away from the camera"
+          sizes="(max-width: 1024px) 100vw, 640px"
+          className={styles.photo}
+        />
       </div>
     </section>
   );

@@ -106,7 +106,7 @@ const decisions = [
 
 function RosterBoss() {
   return (
-    <article style={{ "--tint": rosterBoss.tint }}>
+    <article>
       <ScrollProgress />
       <CaseHeader project={rosterBoss} meta={meta} />
 

@@ -1,3 +1,4 @@
+import Decode from "../media/Decode";
 import styles from "./Prose.module.css";
 
 /** The opening statement of a section: larger, in the primary text colour. */
@@ -16,7 +17,7 @@ export function Points({ items }) {
     <dl className={styles.points}>
       {items.map((item) => (
         <div key={item.name}>
-          <dt>{item.name}</dt>
+          <Decode as="dt">{item.name}</Decode>
           <dd>{item.text}</dd>
         </div>
       ))}

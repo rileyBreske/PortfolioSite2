@@ -106,7 +106,7 @@ const architecture = [
 
 function PoolShark() {
   return (
-    <article style={{ "--tint": poolShark.tint }}>
+    <article>
       <ScrollProgress />
       <CaseHeader project={poolShark} meta={meta} />
 

@@ -9,7 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--space-6);
+  scroll-padding-top: var(--nav-clear);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -20,7 +20,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--grain) var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -68,7 +68,7 @@ button {
 }
 
 ::selection {
-  background: var(--tint, var(--accent));
+  background: var(--accent);
   color: var(--on-accent);
 }
 
@@ -96,12 +96,11 @@ p {
   font-weight: 400;
   letter-spacing: var(--track-meta);
   line-height: 1.5;
-  text-transform: uppercase;
   color: var(--text-2);
 }
 
 .lede {
-  font-size: var(--fs-md);
+  font-size: var(--fs-lead);
   line-height: 1.45;
   color: var(--text);
   max-width: 34ch;
@@ -136,34 +135,18 @@ p {
   column-gap: var(--col-gap);
 }
 
-/* Section head: a full-width rule with a small label above the content. */
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
-}
-
-.section-head h2::before {
-  content: "";
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.7em;
-  background: var(--accent);
-  vertical-align: 0.05em;
-}
-
-.section-head h2 {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
+/* The name of a section: the same on every page. */
+.section-title {
+  font-size: var(--fs-body);
   font-weight: 500;
-  letter-spacing: var(--track-meta);
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-body);
+}
+
+/* Second half of a product name. */
+.second {
+  font-weight: 300;
+  color: var(--text-2);
 }
 
 /* ---- Links ---- */
@@ -186,9 +169,8 @@ a {
   text-decoration-color: var(--accent);
 }
 
-/* Action link: text, then an arrow that moves on hover. The coloured
-   underline sweeps in from the left over the resting hairline. Inside a
-   project, --tint is that project's colour. */
+/* Action link: text, then an arrow that moves on hover. The
+   underline sweeps in from the left over the resting hairline. */
 .action {
   position: relative;
   display: inline-flex;
@@ -207,7 +189,7 @@ a {
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: var(--tint, var(--accent));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur) var(--ease);
@@ -220,7 +202,7 @@ a {
 
 .action .arrow {
   display: inline-block;
-  color: var(--tint, var(--accent));
+  color: var(--accent);
   transition: transform var(--dur) var(--ease);
 }
 
@@ -250,6 +232,12 @@ a {
   border-radius: var(--radius);
 }
 
+/* Random characters can be wider than the real ones; never let them scroll the
+   page sideways. (`clip`, unlike `hidden`, keeps sticky section names working.) */
+main {
+  overflow-x: clip;
+}
+
 main:focus {
   outline: none;
 }
@@ -258,7 +246,7 @@ main:focus {
   position: absolute;
   left: var(--gutter);
   top: var(--space-3);
-  z-index: 10;
+  z-index: 100;
   padding: var(--space-2) var(--space-4);
   background: var(--accent);
   color: var(--on-accent);
@@ -284,62 +272,6 @@ main:focus {
 
 /* ---- Motion ---- */
 
-/* Status dot: a square with a soft ring that pulses outward. */
-.pulse {
-  position: relative;
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.55em;
-  background: var(--tint, var(--accent));
-  vertical-align: 0.08em;
-}
-
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--tint, var(--accent));
-  opacity: 0;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 0.8; }
-  70%, 100% { transform: scale(2.6); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pulse::after {
-    animation: pulse 2.6s var(--ease) infinite;
-  }
-
-  /* Section rules draw in from the left as they scroll into view. */
-  @supports (animation-timeline: view()) {
-    .section-head {
-      border-top-color: transparent;
-      background: linear-gradient(var(--rule), var(--rule)) top left / 100% 1px no-repeat;
-      animation: draw-rule linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
-  }
-}
-
-@keyframes draw-rule {
-  from { background-size: 0% 1px; }
-  to { background-size: 100% 1px; }
-}
-
-@keyframes blink {
-  50% { opacity: 0.25; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tick {
-    animation: blink 2s steps(1) infinite;
-  }
-}
-
 /* Screens lift slightly under the pointer. */
 .lift {
   transition: transform var(--dur) var(--ease);
@@ -348,6 +280,51 @@ main:focus {
 @media (hover: hover) {
   .lift:hover {
     transform: translateY(-6px);
+  }
+}
+
+/* Decoding text (components/media/scramble.js). The real text holds the space and
+   stays readable to assistive technology; a copy animates on top of it. */
+.decode {
+  position: relative;
+}
+
+span.decode {
+  display: inline-block;
+}
+
+.decode[data-decode] > :first-child {
+  opacity: 0;
+}
+
+[data-decode="copy"] {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+  pointer-events: none;
+  animation: decode-in 180ms ease-out;
+}
+
+[data-decode="live"] {
+  font-weight: inherit;
+  color: var(--text);
+}
+
+[data-decode="rest"] {
+  opacity: 0;
+}
+
+@keyframes decode-in {
+  from { opacity: 0; }
+}
+
+@media print {
+  .decode[data-decode] > :first-child {
+    opacity: 1;
+  }
+
+  [data-decode="copy"] {
+    display: none;
   }
 }
 
