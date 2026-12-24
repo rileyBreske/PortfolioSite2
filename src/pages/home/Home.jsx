@@ -11,8 +11,8 @@ const [clock, route, pool] = poolShark.media;
 
 /** One-line descriptions for the homepage; the case studies carry the detail. */
 const blurbs = {
-  profilerv2: "Daily readiness check-ins for athletes, with team views for coaches.",
-  rosterrecap: "A fantasy football companion synced with the Sleeper API.",
+  profilerv2: "Daily readiness check-ins for Olympic weightlifters. Demo with sample data.",
+  rosterrecap: "One dashboard for all your fantasy football leagues. Demo with sample data.",
   "mash-elite": "A redesigned storefront and checkout for a strength coaching company.",
 };
 
